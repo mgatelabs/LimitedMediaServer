@@ -367,9 +367,8 @@ def _validate_downloaded_segments(entries, temp_folder: str, encrypted: bool,
                 pass
 
         if encrypted:
-            entry.determined_extension = 'ts'
-            entry.valid = True
-            entry.missing = False
+            determined_ext = 'ts'
+            valid_format = True
         else:
             available_format = get_file_formats(seg_file, task_wrapper)
             if available_format is None:
@@ -385,13 +384,15 @@ def _validate_downloaded_segments(entries, temp_folder: str, encrypted: bool,
             if determined_ext == 'png_pipe':
                 determined_ext = 'ts'
 
-            idx = int(entry.local_name.split('_')[1].split('.')[0])
-            new_seg_path = os.path.join(temp_folder, f'seg_{idx}.{determined_ext}')
-            shutil.move(seg_file, new_seg_path)
+        # Rename to the name the rewritten playlist will reference
+        # (entry.effective_name), for encrypted segments too.
+        idx = int(entry.local_name.split('_')[1].split('.')[0])
+        new_seg_path = os.path.join(temp_folder, f'seg_{idx}.{determined_ext}')
+        shutil.move(seg_file, new_seg_path)
 
-            entry.determined_extension = determined_ext
-            entry.valid = valid_format
-            entry.missing = False
+        entry.determined_extension = determined_ext
+        entry.valid = valid_format
+        entry.missing = False
 
         if entry.valid:
             confirmed_count_ref[0] += 1
