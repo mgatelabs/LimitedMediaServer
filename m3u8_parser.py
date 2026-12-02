@@ -4,6 +4,15 @@ from typing import Union
 from urllib.parse import urljoin
 
 
+_URI_ATTR = re.compile(r'URI="([^"]+)"')
+
+
+def _replace_uri_attr(line: str, new_uri: str) -> str:
+    """Replace the value of the URI="..." attribute in a tag line, keeping
+    every other attribute (METHOD, IV, KEYFORMAT, BYTERANGE, ...) intact."""
+    return _URI_ATTR.sub(lambda m: f'URI="{new_uri}"', line, count=1)
+
+
 # ---------------------------------------------------------------------------
 # Entry types
 #
@@ -54,6 +63,9 @@ class M3u8SegmentEntry:
 
     extinf_line          - verbatim #EXTINF:... line
     uri                  - absolute segment URL, resolved at parse time
+    tag_lines            - tag lines that appeared between the #EXTINF line
+                           and the URI (e.g. #EXT-X-BYTERANGE); written back
+                           with the segment
     local_name           - initial download filename (e.g. seg_0.mp4)
     determined_extension - set by the processor after probing the file format;
                            None until probed.  effective_name uses this.
@@ -66,6 +78,7 @@ class M3u8SegmentEntry:
     extinf_line: str
     uri: str
     local_name: str
+    tag_lines: list[str] = field(default_factory=list)
     determined_extension: str | None = field(default=None)
     valid: bool = field(default=True)
     missing: bool = field(default=False)
@@ -132,27 +145,38 @@ class M3u8Playlist:
         absolute URLs (via urljoin).  It should be the directory portion of
         the playlist URL, e.g. "https://cdn.example.com/hls/stream/".
 
-        Empty lines are skipped.  Segment URIs are found by consuming the
-        next non-empty line after each #EXTINF tag.  Multiple #EXT-X-KEY and
-        #EXT-X-MAP tags are supported; each gets a unique local filename.
+        Empty lines are skipped.  Each #EXTINF tag is paired with the next
+        non-tag line, which is its segment URI.  Tag lines in between (e.g.
+        #EXT-X-BYTERANGE) are kept on the segment, except #EXT-X-KEY and
+        #EXT-X-MAP which always become their own entries.  Multiple
+        #EXT-X-KEY and #EXT-X-MAP tags are supported; each gets a unique
+        local filename.
         """
         playlist = cls()
-        lines = [l.strip() for l in text.splitlines()]
         key_counter = 0
         map_counter = 0
         seg_counter = 0
-        i = 0
 
-        while i < len(lines):
-            line = lines[i]
+        # #EXTINF line still waiting for its URI, plus the tags seen since.
+        pending_extinf: str | None = None
+        pending_tags: list[str] = []
+
+        def flush_pending():
+            # An #EXTINF that never got a URI is preserved as passthrough.
+            if pending_extinf is not None:
+                playlist.entries.append(M3u8PassthroughEntry(raw_line=pending_extinf))
+            for tag in pending_tags:
+                playlist.entries.append(M3u8PassthroughEntry(raw_line=tag))
+
+        for raw_line in text.splitlines():
+            line = raw_line.strip()
 
             if not line:
-                i += 1
                 continue
 
             if line.startswith('#EXT-X-KEY:'):
                 method_match = re.search(r'METHOD=([^,\s]+)', line)
-                uri_match = re.search(r'URI="([^"]+)"', line)
+                uri_match = _URI_ATTR.search(line)
                 iv_match = re.search(r'IV=0x([0-9a-fA-F]+)', line)
 
                 method = method_match.group(1) if method_match else 'NONE'
@@ -176,10 +200,9 @@ class M3u8Playlist:
                     local_name=local_name,
                     raw_line=line,
                 ))
-                i += 1
 
             elif line.startswith('#EXT-X-MAP:'):
-                uri_match = re.search(r'URI="([^"]+)"', line)
+                uri_match = _URI_ATTR.search(line)
                 uri = urljoin(base_url, uri_match.group(1)) if uri_match else ''
                 local_name = f'download_{map_counter}.map'
                 map_counter += 1
@@ -189,33 +212,34 @@ class M3u8Playlist:
                     local_name=local_name,
                     raw_line=line,
                 ))
-                i += 1
 
             elif line.startswith('#EXTINF:'):
-                # The segment URI is on the next non-empty line.
-                j = i + 1
-                while j < len(lines) and not lines[j]:
-                    j += 1
+                flush_pending()
+                pending_extinf = line
+                pending_tags = []
 
-                if j < len(lines):
-                    seg_uri = urljoin(base_url, lines[j])
-                    local_name = f'seg_{seg_counter}.mp4'
-                    seg_counter += 1
-
-                    playlist.entries.append(M3u8SegmentEntry(
-                        extinf_line=line,
-                        uri=seg_uri,
-                        local_name=local_name,
-                    ))
-                    i = j + 1
+            elif line.startswith('#'):
+                if pending_extinf is not None:
+                    pending_tags.append(line)
                 else:
-                    # #EXTINF with no following URI — preserve as passthrough.
                     playlist.entries.append(M3u8PassthroughEntry(raw_line=line))
-                    i += 1
+
+            elif pending_extinf is not None:
+                # A non-tag line after #EXTINF is the segment URI.
+                playlist.entries.append(M3u8SegmentEntry(
+                    extinf_line=pending_extinf,
+                    uri=urljoin(base_url, line),
+                    local_name=f'seg_{seg_counter}.mp4',
+                    tag_lines=pending_tags,
+                ))
+                seg_counter += 1
+                pending_extinf = None
+                pending_tags = []
 
             else:
                 playlist.entries.append(M3u8PassthroughEntry(raw_line=line))
-                i += 1
+
+        flush_pending()
 
         return playlist
 
@@ -240,10 +264,12 @@ class M3u8Playlist:
         """
         Write the rewritten playlist to path.
 
-        - M3u8KeyEntry    : tag line with the original URI replaced by local_name.
+        - M3u8KeyEntry    : tag line with the URI attribute replaced by local_name.
                             Noop keys (METHOD=NONE) are written verbatim.
-        - M3u8MapEntry    : emits '#EXT-X-MAP:URI="<local_name>"'.
-        - M3u8SegmentEntry: emits the #EXTINF line then effective_name.
+        - M3u8MapEntry    : tag line with the URI attribute replaced by
+                            local_name (BYTERANGE etc. are kept).
+        - M3u8SegmentEntry: emits the #EXTINF line, its tag_lines, then
+                            effective_name.
                             Entries marked valid=False are omitted entirely.
         - M3u8PassthroughEntry: written verbatim.
         """
@@ -253,12 +279,14 @@ class M3u8Playlist:
                     if entry.is_noop or not entry.local_name:
                         f.write(entry.raw_line + '\n')
                     else:
-                        f.write(entry.raw_line.replace(entry.uri, entry.local_name) + '\n')
+                        f.write(_replace_uri_attr(entry.raw_line, entry.local_name) + '\n')
                 elif isinstance(entry, M3u8MapEntry):
-                    f.write(f'#EXT-X-MAP:URI="{entry.local_name}"\n')
+                    f.write(_replace_uri_attr(entry.raw_line, entry.local_name) + '\n')
                 elif isinstance(entry, M3u8SegmentEntry):
                     if entry.valid:
                         f.write(entry.extinf_line + '\n')
+                        for tag in entry.tag_lines:
+                            f.write(tag + '\n')
                         f.write(entry.effective_name + '\n')
                 elif isinstance(entry, M3u8PassthroughEntry):
                     f.write(entry.raw_line + '\n')
