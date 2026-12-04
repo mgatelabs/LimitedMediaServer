@@ -97,16 +97,32 @@ def calculate_offset_limit(offset, limit, folder_count, file_count):
 
 def parse_range_header(header, video_size):
     """
-    Utility to figure out what BYTES are requested
+    Utility to figure out what BYTES are requested.
+    Handles "bytes=start-end", "bytes=start-" and the suffix form "bytes=-length".
+    An end past the last byte is clamped to the end of the file.
     :param header:
     :param video_size:
-    :return:
+    :return: start, end (both inclusive)
+    :raises ValueError: if the range is malformed or cannot be satisfied (start past the end of the file)
     """
     # Extract start and end positions from the range header
     if header.startswith('bytes='):
-        parts = header.split('=')[1].split('-')
-        start = int(parts[0])
-        end = int(parts[1]) if parts[1] else video_size - 1
+        first, last = header.split('=', 1)[1].split('-', 1)
+        first = first.strip()
+        last = last.strip()
+        if first:
+            start = int(first)
+            end = int(last) if last else video_size - 1
+        else:
+            # Suffix range, the last N bytes of the file
+            suffix_length = int(last)
+            if suffix_length <= 0:
+                raise ValueError('Invalid suffix range')
+            start = max(video_size - suffix_length, 0)
+            end = video_size - 1
+        end = min(end, video_size - 1)
+        if start > end:
+            raise ValueError('Range not satisfiable')
     else:
         start, end = 0, video_size - 1
     return start, end
