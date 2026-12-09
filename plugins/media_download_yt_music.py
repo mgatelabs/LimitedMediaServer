@@ -252,9 +252,13 @@ class DownloadYtMusic(TaskWrapper):
 
                                 modified_name = str(item)
 
-                                if self.split_chapters and front_prefix is not None and end_postfix is not None:
+                                video_value = extract_yt_code(modified_name)
+
+                                # Only rename when the video was split into chapters; a video
+                                # without chapters (or a name without [id].mp3) keeps its name
+                                if (self.split_chapters and len(sample_list) > 1 and video_value is not None
+                                        and front_prefix is not None and end_postfix is not None):
                                     # self.debug('BE')
-                                    video_value = extract_yt_code(modified_name)
                                     # self.debug('A:' + modified_name)
                                     modified_name = remove_prefix_and_postfix(modified_name, front_prefix,
                                                                               end_postfix)
