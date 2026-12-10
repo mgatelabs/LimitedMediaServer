@@ -354,6 +354,7 @@ class TaskWrapper(ABC):
         self.ref_folder_id = ''
         self.ref_folder_name = ''
         self.ref_folder_preview = False
+        self.sub_tasks = []
         self._lock_key = None
         self.temp_folder_path = None
         self.expected_files_count = -1
@@ -666,6 +667,14 @@ class TaskWrapper(ABC):
 
     def get_locking_key(self) -> str:
         return self._lock_key
+
+    def get_sub_tasks(self) -> list:
+        """
+        Return the sub-tasks this task has issued (controllers only),
+        without internal bookkeeping keys.
+        """
+        return [{k: v for k, v in record.items() if not k.startswith('_')}
+                for record in self.sub_tasks]
 
     @abstractmethod
     def run(self, db_session):

@@ -7,8 +7,8 @@ from constants import PROPERTY_SERVER_MEDIA_PRIMARY_FOLDER, PROPERTY_SERVER_MEDI
     PROPERTY_SERVER_MEDIA_TEMP_FOLDER, PROPERTY_SERVER_SECRET_KEY, PROPERTY_SERVER_HOST_KEY, \
     PROPERTY_SERVER_AUTH_TIMEOUT_KEY, PROPERTY_SERVER_PORT_KEY, PROPERTY_SERVER_VOLUME_FOLDER, \
     PROPERTY_SERVER_MEDIA_ENCODER_HOST, PROPERTY_SERVER_MEDIA_ENCODER_PORT, \
-    PROPERTY_LIMITED_SCRAPER_HOST, PROPERTY_LIMITED_SCRAPER_PORT
-from db import AppProperties, User, UserLimit, db, UserHardSession
+    PROPERTY_LIMITED_SCRAPER_HOST, PROPERTY_LIMITED_SCRAPER_PORT, PROPERTY_WINDOWS_CURL116_ENABLED
+from db import AppProperties, User, UserLimit, db, UserHardSession, UserDeviceKey
 from text_utils import is_not_blank
 
 
@@ -23,6 +23,13 @@ def _get_attr_value(attr_id: str) -> str:
     except Exception:
         pass
     return ''
+
+
+def get_windows_curl116_enabled() -> bool:
+    try:
+        return int(_get_attr_value(PROPERTY_WINDOWS_CURL116_ENABLED)) == 1
+    except ValueError:
+        return False
 
 
 def get_secret_key() -> str:
@@ -266,3 +273,9 @@ def find_all_hard_sessions(db_session: Session = db.session):
 
 def find_my_hard_sessions(user_id: int, db_session: Session = db.session):
     return db_session.query(UserHardSession).filter(UserHardSession.user_id == user_id).order_by(UserHardSession.user_id, UserHardSession.id).all()
+
+def find_all_device_keys(db_session: Session = db.session):
+    return db_session.query(UserDeviceKey).order_by(UserDeviceKey.user_id, UserDeviceKey.id).all()
+
+def find_device_key_by_key(key: str, db_session: Session = db.session):
+    return db_session.query(UserDeviceKey).filter(UserDeviceKey.key == key).first()

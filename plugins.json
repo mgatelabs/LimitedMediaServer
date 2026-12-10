@@ -9,7 +9,7 @@
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -36,14 +36,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -54,12 +55,85 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "utility",
         "standalone": true,
         "prefix_lang_id": ""
+    },
+    {
+        "id": "action.convert.chapters",
+        "icon": "style",
+        "name": "Convert Chapters",
+        "args": [
+            {
+                "name": "Book ID",
+                "id": "book_id",
+                "type": "string",
+                "description": "The Book to process",
+                "values": [],
+                "prefix_lang_id": "com"
+            },
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "book",
+        "standalone": false,
+        "prefix_lang_id": "bkconvchap"
     },
     {
         "id": "action.convert.format",
@@ -79,7 +153,7 @@
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -106,14 +180,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -124,7 +199,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "book",
@@ -149,7 +225,7 @@
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -176,14 +252,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -194,7 +271,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "book",
@@ -219,7 +297,7 @@
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -246,14 +324,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -264,7 +343,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "book",
@@ -300,7 +380,8 @@
                         "id": "a"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": ""
             },
             {
                 "name": "Headers",
@@ -315,7 +396,7 @@
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -342,14 +423,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -360,7 +442,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "book",
@@ -386,7 +469,12 @@
                 "type": "url",
                 "description": "The URL to download",
                 "values": [],
-                "prefix_lang_id": ""
+                "prefix_lang_id": "",
+                "clear_after": "no",
+                "arg1": "",
+                "arg2": "",
+                "arg3": "",
+                "arg4": ""
             },
             {
                 "name": "Chapter Name",
@@ -412,7 +500,27 @@
                         "id": "a"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Allow Remote",
+                "id": "allow_remote",
+                "type": "select",
+                "default": "n",
+                "description": "When No, books that require remote processing will be skipped.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Headers",
@@ -427,7 +535,7 @@
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -454,14 +562,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -472,7 +581,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "book",
@@ -508,14 +618,15 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "bkclnall"
+                "prefix_lang_id": "bkclnall",
+                "adv": ""
             },
             {
                 "name": "Logging Level",
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -542,14 +653,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -560,12 +672,421 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "book",
         "standalone": false,
         "prefix_lang_id": "bkcln"
+    },
+    {
+        "id": "action.book.refresh.chapter",
+        "icon": "refresh",
+        "name": "Refresh Chapter",
+        "args": [
+            {
+                "name": "Book ID",
+                "id": "book_id",
+                "type": "string",
+                "description": "The Book to process",
+                "values": [],
+                "prefix_lang_id": "com"
+            },
+            {
+                "name": "Chapter",
+                "id": "chapter_id",
+                "type": "string",
+                "description": "Chapter to refresh, e.g. 0001 or 0012.5",
+                "values": [],
+                "prefix_lang_id": "bkrefchp"
+            },
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "book",
+        "standalone": false,
+        "prefix_lang_id": "bkrefchp"
+    },
+    {
+        "id": "action.book.max.size",
+        "icon": "photo_size_select_large",
+        "name": "Max Size",
+        "args": [
+            {
+                "name": "Book ID",
+                "id": "book_id",
+                "type": "string",
+                "description": "The Book to process",
+                "values": [],
+                "prefix_lang_id": "com"
+            },
+            {
+                "name": "Max Width",
+                "id": "max_width",
+                "type": "string",
+                "description": "Maximum image width in pixels (leave blank for unbounded)",
+                "values": [],
+                "prefix_lang_id": "bkmaxsz"
+            },
+            {
+                "name": "Max Height",
+                "id": "max_height",
+                "type": "string",
+                "description": "Maximum image height in pixels (leave blank for unbounded)",
+                "values": [],
+                "prefix_lang_id": "bkmaxsz"
+            },
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "book",
+        "standalone": false,
+        "prefix_lang_id": "bkmaxsz"
+    },
+    {
+        "id": "action.book.auto.split",
+        "icon": "call_split",
+        "name": "Auto Split",
+        "args": [
+            {
+                "name": "Book ID",
+                "id": "book_id",
+                "type": "string",
+                "description": "The Book to process",
+                "values": [],
+                "prefix_lang_id": "com"
+            },
+            {
+                "name": "Max Slice Height",
+                "id": "max_height",
+                "type": "string",
+                "description": "Pixel height of each output slice (leave blank for 2000, must be >= 100)",
+                "values": [],
+                "prefix_lang_id": "bkautospl"
+            },
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "book",
+        "standalone": false,
+        "prefix_lang_id": "bkautospl"
+    },
+    {
+        "id": "action.book.deduplicate",
+        "icon": "find_replace",
+        "name": "Scan Duplicate Images",
+        "args": [
+            {
+                "name": "Book ID",
+                "id": "book_id",
+                "type": "string",
+                "description": "The Book to process",
+                "values": [],
+                "prefix_lang_id": "com"
+            },
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "book",
+        "standalone": false,
+        "prefix_lang_id": "bkdedup"
+    },
+    {
+        "id": "action.book.merge.images",
+        "icon": "merge",
+        "name": "Merge Images",
+        "args": [
+            {
+                "name": "Book ID",
+                "id": "book_id",
+                "type": "string",
+                "description": "The Book to process",
+                "values": [],
+                "prefix_lang_id": "com"
+            },
+            {
+                "name": "Chapter ID",
+                "id": "chapter_id",
+                "type": "string",
+                "description": "Chapter to process",
+                "values": [],
+                "prefix_lang_id": "bkmerge"
+            },
+            {
+                "name": "Merge Groups",
+                "id": "merge_groups",
+                "type": "longstring",
+                "description": "JSON array of groups, each group is a list of filenames to stack vertically. Example: [[\"0001.webp\",\"0002.webp\"],[\"0005.webp\",\"0006.webp\",\"0007.webp\"]]",
+                "values": [],
+                "prefix_lang_id": "bkmerge"
+            },
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "book",
+        "standalone": false,
+        "prefix_lang_id": "bkmerge"
     },
     {
         "id": "action.book.set.header",
@@ -585,7 +1106,7 @@
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -612,14 +1133,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -630,7 +1152,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "book",
@@ -638,16 +1161,86 @@
         "prefix_lang_id": "bkuphead"
     },
     {
-        "id": "action.book.info",
-        "icon": "bookmarks",
-        "name": "Book Info",
+        "id": "action.book.audit",
+        "icon": "find_in_page",
+        "name": "Book Audit",
         "args": [
+            {
+                "name": "Mode",
+                "id": "mode",
+                "type": "select",
+                "default": "aspect",
+                "description": "Which audit to run",
+                "values": [
+                    {
+                        "name": "Wrong Aspect Ratio",
+                        "id": "aspect"
+                    },
+                    {
+                        "name": "Split Images",
+                        "id": "split_images"
+                    },
+                    {
+                        "name": "Duplicate Books",
+                        "id": "dup_books"
+                    },
+                    {
+                        "name": "Duplicate Chapters",
+                        "id": "dup_chapters"
+                    }
+                ],
+                "prefix_lang_id": "bkaudit",
+                "adv": ""
+            },
+            {
+                "name": "Date Limit",
+                "id": "date_limit",
+                "type": "select",
+                "default": "0",
+                "description": "Only audit books updated within this many days",
+                "values": [
+                    {
+                        "name": "No Limit",
+                        "id": "0"
+                    },
+                    {
+                        "name": "30 Days",
+                        "id": "30"
+                    },
+                    {
+                        "name": "20 Days",
+                        "id": "20"
+                    },
+                    {
+                        "name": "10 Days",
+                        "id": "10"
+                    },
+                    {
+                        "name": "5 Days",
+                        "id": "5"
+                    },
+                    {
+                        "name": "3 Days",
+                        "id": "3"
+                    },
+                    {
+                        "name": "2 Days",
+                        "id": "2"
+                    },
+                    {
+                        "name": "1 Day",
+                        "id": "1"
+                    }
+                ],
+                "prefix_lang_id": "bkaudit",
+                "adv": ""
+            },
             {
                 "name": "Logging Level",
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -674,14 +1267,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -692,7 +1286,95 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "book",
+        "standalone": true,
+        "prefix_lang_id": "bkaudit"
+    },
+    {
+        "id": "action.book.info",
+        "icon": "bookmarks",
+        "name": "Book Info",
+        "args": [
+            {
+                "name": "Mode",
+                "id": "mode",
+                "type": "select",
+                "default": "export_to_json",
+                "description": "Which mode to use",
+                "values": [
+                    {
+                        "name": "Export to JSON",
+                        "id": "export_to_json"
+                    },
+                    {
+                        "name": "Top 50 Stale",
+                        "id": "top_50_stale"
+                    },
+                    {
+                        "name": "Continue Reading",
+                        "id": "continue_reading_10"
+                    }
+                ],
+                "prefix_lang_id": "bkinfo",
+                "adv": ""
+            },
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "book",
@@ -716,14 +1398,15 @@
                         "name": "All"
                     }
                 ],
-                "prefix_lang_id": "book"
+                "prefix_lang_id": "book",
+                "adv": ""
             },
             {
                 "name": "Logging Level",
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -750,14 +1433,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -768,7 +1452,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "book",
@@ -792,14 +1477,15 @@
                         "name": "All"
                     }
                 ],
-                "prefix_lang_id": "book"
+                "prefix_lang_id": "book",
+                "adv": ""
             },
             {
                 "name": "Logging Level",
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -826,14 +1512,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -844,7 +1531,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "book",
@@ -868,7 +1556,46 @@
                         "name": "All"
                     }
                 ],
-                "prefix_lang_id": "book"
+                "prefix_lang_id": "book",
+                "adv": "Y"
+            },
+            {
+                "name": "Exclude",
+                "id": "exclude",
+                "type": "select",
+                "default": "*",
+                "description": "Choose a processor to not process.",
+                "values": [
+                    {
+                        "id": "*",
+                        "name": "None"
+                    }
+                ],
+                "prefix_lang_id": "book",
+                "adv": "Y"
+            },
+            {
+                "name": "Book Scope",
+                "id": "book_scope",
+                "type": "select",
+                "default": "l",
+                "description": "All Books processes every book and requires headers.  Local Books skips remote processors and requires headers.  Remote Books only processes remote processors and requires no headers.",
+                "values": [
+                    {
+                        "name": "All Books",
+                        "id": "a"
+                    },
+                    {
+                        "name": "Local Books",
+                        "id": "l"
+                    },
+                    {
+                        "name": "Remote Books",
+                        "id": "r"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "N"
             },
             {
                 "name": "Cleaning",
@@ -886,7 +1613,8 @@
                         "id": "a"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Headers",
@@ -912,14 +1640,15 @@
                         "id": "a"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Logging Level",
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -946,14 +1675,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -964,7 +1694,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "book",
@@ -992,14 +1723,34 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "bkclnall"
+                "prefix_lang_id": "bkclnall",
+                "adv": ""
+            },
+            {
+                "name": "Update Tags",
+                "id": "update_tags",
+                "type": "select",
+                "default": "n",
+                "description": "Sync book tags?",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "bkclnall",
+                "adv": ""
             },
             {
                 "name": "Logging Level",
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -1026,14 +1777,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -1044,7 +1796,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "book",
@@ -1061,7 +1814,7 @@
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -1088,14 +1841,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -1106,7 +1860,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "utility",
@@ -1149,14 +1904,15 @@
                         "id": "archive"
                     }
                 ],
-                "prefix_lang_id": "media"
+                "prefix_lang_id": "media",
+                "adv": ""
             },
             {
                 "name": "Logging Level",
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -1183,14 +1939,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -1201,12 +1958,243 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "media_folder",
         "standalone": false,
         "prefix_lang_id": "medimport"
+    },
+    {
+        "id": "action.defreeze.file",
+        "icon": "kitchen",
+        "name": "De-Freeze",
+        "args": [
+            {
+                "name": "File ID",
+                "id": "file_id",
+                "type": "string",
+                "description": "The file to process",
+                "values": [],
+                "prefix_lang_id": "com"
+            },
+            {
+                "name": "Freeze dB",
+                "id": "freeze_db",
+                "type": "string",
+                "description": "Video freeze detection noise floor (default: -60dB)",
+                "values": [],
+                "prefix_lang_id": ""
+            },
+            {
+                "name": "Silence Noise",
+                "id": "silence_noise",
+                "type": "string",
+                "description": "Audio silence detection threshold (default: -30dB)",
+                "values": [],
+                "prefix_lang_id": ""
+            },
+            {
+                "name": "Min Duration",
+                "id": "min_duration",
+                "type": "string",
+                "description": "Minimum overlap seconds to cut (default: 1.5)",
+                "values": [],
+                "prefix_lang_id": ""
+            },
+            {
+                "name": "Force Encode",
+                "id": "force_encode",
+                "type": "select",
+                "default": "f",
+                "description": "Re-encode even if no gaps are found",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "f"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "t"
+                    }
+                ],
+                "prefix_lang_id": "",
+                "adv": ""
+            },
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "media_file",
+        "standalone": false,
+        "prefix_lang_id": "defreeze"
+    },
+    {
+        "id": "action.defreeze.files",
+        "icon": "kitchen",
+        "name": "De-Freeze",
+        "args": [
+            {
+                "name": "File ID",
+                "id": "file_id",
+                "type": "string",
+                "description": "The file to process",
+                "values": [],
+                "prefix_lang_id": "com"
+            },
+            {
+                "name": "Freeze dB",
+                "id": "freeze_db",
+                "type": "string",
+                "description": "Video freeze detection noise floor (default: -60dB)",
+                "values": [],
+                "prefix_lang_id": ""
+            },
+            {
+                "name": "Silence Noise",
+                "id": "silence_noise",
+                "type": "string",
+                "description": "Audio silence detection threshold (default: -30dB)",
+                "values": [],
+                "prefix_lang_id": ""
+            },
+            {
+                "name": "Min Duration",
+                "id": "min_duration",
+                "type": "string",
+                "description": "Minimum overlap seconds to cut (default: 1.5)",
+                "values": [],
+                "prefix_lang_id": ""
+            },
+            {
+                "name": "Force Encode",
+                "id": "force_encode",
+                "type": "select",
+                "default": "f",
+                "description": "Re-encode even if no gaps are found",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "f"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "t"
+                    }
+                ],
+                "prefix_lang_id": "",
+                "adv": ""
+            },
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "media_files",
+        "standalone": false,
+        "prefix_lang_id": "defreeze"
     },
     {
         "id": "action.download.file",
@@ -1227,7 +2215,12 @@
                 "type": "url",
                 "description": "The link to the file to grab.",
                 "values": [],
-                "prefix_lang_id": ""
+                "prefix_lang_id": "",
+                "clear_after": "yes",
+                "arg1": "url",
+                "arg2": "origin",
+                "arg3": "Origin",
+                "arg4": ""
             },
             {
                 "name": "Filename",
@@ -1253,7 +2246,21 @@
                         "id": "archive"
                     }
                 ],
-                "prefix_lang_id": "media"
+                "prefix_lang_id": "media",
+                "adv": "Y"
+            },
+            {
+                "name": "Origin",
+                "id": "origin",
+                "type": "url",
+                "description": "The origin for the Url.",
+                "values": [],
+                "prefix_lang_id": "",
+                "clear_after": "no",
+                "arg1": "Origin",
+                "arg2": "",
+                "arg3": "",
+                "arg4": ""
             },
             {
                 "name": "Method",
@@ -1267,14 +2274,15 @@
                         "id": "system"
                     }
                 ],
-                "prefix_lang_id": ""
+                "prefix_lang_id": "",
+                "adv": "Y"
             },
             {
                 "name": "Logging Level",
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -1301,14 +2309,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -1319,7 +2328,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "media_folder",
@@ -1340,22 +2350,6 @@
                 "prefix_lang_id": "com"
             },
             {
-                "name": "URL",
-                "id": "url",
-                "type": "url",
-                "description": "The link to the m3u8 file.",
-                "values": [],
-                "prefix_lang_id": ""
-            },
-            {
-                "name": "Filename",
-                "id": "filename",
-                "type": "filename",
-                "description": "The name of the file.",
-                "values": [],
-                "prefix_lang_id": ""
-            },
-            {
                 "name": "Location",
                 "id": "dest",
                 "type": "select",
@@ -1371,14 +2365,36 @@
                         "id": "archive"
                     }
                 ],
-                "prefix_lang_id": "media"
+                "prefix_lang_id": "media",
+                "adv": ""
+            },
+            {
+                "name": "Filename",
+                "id": "filename",
+                "type": "filename",
+                "description": "The name of the file.",
+                "values": [],
+                "prefix_lang_id": ""
+            },
+            {
+                "name": "URL",
+                "id": "url",
+                "type": "url",
+                "description": "The link to the m3u8 file.",
+                "values": [],
+                "prefix_lang_id": "",
+                "clear_after": "yes",
+                "arg1": "url",
+                "arg2": "",
+                "arg3": "",
+                "arg4": ""
             },
             {
                 "name": "Logging Level",
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -1405,14 +2421,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -1423,12 +2440,601 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "media_folder",
         "standalone": false,
         "prefix_lang_id": "dlm3u8"
+    },
+    {
+        "id": "action.download.m3u8.ex",
+        "icon": "download",
+        "name": "Save Video from M3u8 (Ex)",
+        "args": [
+            {
+                "name": "Folder",
+                "id": "folder_id",
+                "type": "mfd",
+                "description": "Referenced folder",
+                "values": [],
+                "prefix_lang_id": "com"
+            },
+            {
+                "name": "URL",
+                "id": "url",
+                "type": "url",
+                "description": "The link to the m3u8 file.",
+                "values": [],
+                "prefix_lang_id": "",
+                "clear_after": "yes",
+                "arg1": "url",
+                "arg2": "origin",
+                "arg3": "Origin",
+                "arg4": ""
+            },
+            {
+                "name": "Filename",
+                "id": "filename",
+                "type": "filename",
+                "description": "The name of the file.",
+                "values": [],
+                "prefix_lang_id": ""
+            },
+            {
+                "name": "Location",
+                "id": "dest",
+                "type": "select",
+                "default": "primary",
+                "description": "",
+                "values": [
+                    {
+                        "name": "Primary Disk",
+                        "id": "primary"
+                    },
+                    {
+                        "name": "Archive Disk",
+                        "id": "archive"
+                    }
+                ],
+                "prefix_lang_id": "media",
+                "adv": "Y"
+            },
+            {
+                "name": "Origin",
+                "id": "origin",
+                "type": "url",
+                "description": "The origin for the Url.",
+                "values": [],
+                "prefix_lang_id": "",
+                "clear_after": "no",
+                "arg1": "Origin",
+                "arg2": "",
+                "arg3": "",
+                "arg4": ""
+            },
+            {
+                "name": "HTTP2",
+                "id": "http2",
+                "type": "select",
+                "default": "0",
+                "description": "",
+                "values": [
+                    {
+                        "name": "Yes",
+                        "id": "1"
+                    },
+                    {
+                        "name": "No",
+                        "id": "0"
+                    }
+                ],
+                "prefix_lang_id": "media",
+                "adv": "Y"
+            },
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "media_folder",
+        "standalone": false,
+        "prefix_lang_id": "dlm3u8ex"
+    },
+    {
+        "id": "action.download.m3u8.ex.sub",
+        "icon": "download",
+        "name": "Download M3u8 (Ex) & Subtitle",
+        "args": [
+            {
+                "name": "Folder",
+                "id": "folder_id",
+                "type": "mfd",
+                "description": "Referenced folder",
+                "values": [],
+                "prefix_lang_id": "com"
+            },
+            {
+                "name": "Location",
+                "id": "dest",
+                "type": "select",
+                "default": "primary",
+                "description": "",
+                "values": [
+                    {
+                        "name": "Primary Disk",
+                        "id": "primary"
+                    },
+                    {
+                        "name": "Archive Disk",
+                        "id": "archive"
+                    }
+                ],
+                "prefix_lang_id": "media",
+                "adv": "Y"
+            },
+            {
+                "name": "Filename",
+                "id": "filename",
+                "type": "filename",
+                "description": "The name of the file.",
+                "values": [],
+                "prefix_lang_id": ""
+            },
+            {
+                "name": "Subtitle URL",
+                "id": "sub_url",
+                "type": "url",
+                "description": "The link to the m3u8 file.",
+                "values": [],
+                "prefix_lang_id": "",
+                "clear_after": "yes",
+                "arg1": "url",
+                "arg2": "sub_origin",
+                "arg3": "Origin",
+                "arg4": ""
+            },
+            {
+                "name": "M3u8 URL",
+                "id": "url",
+                "type": "url",
+                "description": "The link to the m3u8 file.",
+                "values": [],
+                "prefix_lang_id": "",
+                "clear_after": "yes",
+                "arg1": "url",
+                "arg2": "origin",
+                "arg3": "Origin",
+                "arg4": ""
+            },
+            {
+                "name": "Subtitle Origin",
+                "id": "sub_origin",
+                "type": "url",
+                "description": "The origin for the Url.",
+                "values": [],
+                "prefix_lang_id": "",
+                "clear_after": "no",
+                "arg1": "Origin",
+                "arg2": "",
+                "arg3": "",
+                "arg4": ""
+            },
+            {
+                "name": "M3u8 Origin",
+                "id": "origin",
+                "type": "url",
+                "description": "The origin for the Url.",
+                "values": [],
+                "prefix_lang_id": "",
+                "clear_after": "no",
+                "arg1": "Origin",
+                "arg2": "",
+                "arg3": "",
+                "arg4": ""
+            },
+            {
+                "name": "HTTP2",
+                "id": "http2",
+                "type": "select",
+                "default": "0",
+                "description": "",
+                "values": [
+                    {
+                        "name": "Yes",
+                        "id": "1"
+                    },
+                    {
+                        "name": "No",
+                        "id": "0"
+                    }
+                ],
+                "prefix_lang_id": "media",
+                "adv": "Y"
+            },
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "media_folder",
+        "standalone": false,
+        "prefix_lang_id": "dlm3u8exsub"
+    },
+    {
+        "id": "action.download.tracker",
+        "icon": "download",
+        "name": "Import from Media Tracker",
+        "args": [
+            {
+                "name": "Folder",
+                "id": "folder_id",
+                "type": "mfd",
+                "description": "Referenced folder",
+                "values": [],
+                "prefix_lang_id": "com"
+            },
+            {
+                "name": "Tracker Payload",
+                "id": "payload",
+                "type": "longstring",
+                "description": "Paste the base64-encoded JSON exported from the Media Tracker browser extension here.",
+                "values": [],
+                "prefix_lang_id": "com"
+            },
+            {
+                "name": "Location",
+                "id": "dest",
+                "type": "select",
+                "default": "primary",
+                "description": "",
+                "values": [
+                    {
+                        "name": "Primary Disk",
+                        "id": "primary"
+                    },
+                    {
+                        "name": "Archive Disk",
+                        "id": "archive"
+                    }
+                ],
+                "prefix_lang_id": "media",
+                "adv": ""
+            },
+            {
+                "name": "M3u8 Method",
+                "id": "m3u8_meth",
+                "type": "select",
+                "default": "ex",
+                "description": "Which M3u8 downloader to use?",
+                "values": [
+                    {
+                        "name": "Advanced (Ex)",
+                        "id": "ex"
+                    },
+                    {
+                        "name": "Simple (ffmpeg)",
+                        "id": "simple"
+                    }
+                ],
+                "prefix_lang_id": "",
+                "adv": "Y"
+            },
+            {
+                "name": "HTTP2",
+                "id": "usehttp2",
+                "type": "select",
+                "default": "0",
+                "description": "Use HTTP2 for Faster Downloads?",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "1"
+                    }
+                ],
+                "prefix_lang_id": "media",
+                "adv": ""
+            },
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "media_folder",
+        "standalone": false,
+        "prefix_lang_id": "dltracker"
+    },
+    {
+        "id": "action.download.tracker.global",
+        "icon": "download",
+        "name": "Import from Media Tracker",
+        "args": [
+            {
+                "name": "Tracker Payload",
+                "id": "payload",
+                "type": "longstring",
+                "description": "Paste the base64-encoded JSON exported from the Media Tracker browser extension here.",
+                "values": [],
+                "prefix_lang_id": "com"
+            },
+            {
+                "name": "Default Folder",
+                "id": "folder_id",
+                "type": "mfc",
+                "description": "Fallback folder used when a group does not specify its own folder.",
+                "values": [],
+                "prefix_lang_id": ""
+            },
+            {
+                "name": "Location",
+                "id": "dest",
+                "type": "select",
+                "default": "primary",
+                "description": "",
+                "values": [
+                    {
+                        "name": "Primary Disk",
+                        "id": "primary"
+                    },
+                    {
+                        "name": "Archive Disk",
+                        "id": "archive"
+                    }
+                ],
+                "prefix_lang_id": "media",
+                "adv": ""
+            },
+            {
+                "name": "M3u8 Method",
+                "id": "m3u8_meth",
+                "type": "select",
+                "default": "ex",
+                "description": "Which M3u8 downloader to use?",
+                "values": [
+                    {
+                        "name": "Advanced (Ex)",
+                        "id": "ex"
+                    },
+                    {
+                        "name": "Simple (ffmpeg)",
+                        "id": "simple"
+                    }
+                ],
+                "prefix_lang_id": "",
+                "adv": "Y"
+            },
+            {
+                "name": "HTTP2",
+                "id": "usehttp2",
+                "type": "select",
+                "default": "0",
+                "description": "Use HTTP2 for Faster Downloads?",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "1"
+                    }
+                ],
+                "prefix_lang_id": "media",
+                "adv": ""
+            },
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "media",
+        "standalone": true,
+        "prefix_lang_id": "dltracker"
     },
     {
         "id": "action.download.yt",
@@ -1446,10 +3052,15 @@
             {
                 "name": "URL",
                 "id": "url",
-                "type": "string",
+                "type": "url",
                 "description": "Link to the video, playlist, page.",
                 "values": [],
-                "prefix_lang_id": ""
+                "prefix_lang_id": "",
+                "clear_after": "yes",
+                "arg1": "",
+                "arg2": "",
+                "arg3": "",
+                "arg4": ""
             },
             {
                 "name": "Destination?",
@@ -1473,7 +3084,7 @@
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -1500,14 +3111,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -1518,7 +3130,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "media_folder",
@@ -1541,10 +3154,15 @@
             {
                 "name": "URL",
                 "id": "url",
-                "type": "string",
+                "type": "url",
                 "description": "Link to the video, playlist, page",
                 "values": [],
-                "prefix_lang_id": ""
+                "prefix_lang_id": "",
+                "clear_after": "yes",
+                "arg1": "",
+                "arg2": "",
+                "arg3": "",
+                "arg4": ""
             },
             {
                 "name": "Output",
@@ -1562,7 +3180,8 @@
                         "id": "true"
                     }
                 ],
-                "prefix_lang_id": ""
+                "prefix_lang_id": "",
+                "adv": ""
             },
             {
                 "name": "Destination?",
@@ -1586,7 +3205,7 @@
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -1613,14 +3232,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -1631,7 +3251,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "media_folder",
@@ -1671,7 +3292,8 @@
                         "id": "front_numbers"
                     }
                 ],
-                "prefix_lang_id": ""
+                "prefix_lang_id": "",
+                "adv": ""
             },
             {
                 "name": "Other Folder",
@@ -1686,7 +3308,7 @@
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -1713,14 +3335,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -1731,12 +3354,85 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "media_folder",
         "standalone": false,
         "prefix_lang_id": ""
+    },
+    {
+        "id": "action.file.details",
+        "icon": "info",
+        "name": "File Details",
+        "args": [
+            {
+                "name": "File ID",
+                "id": "file_id",
+                "type": "string",
+                "description": "The file to process",
+                "values": [],
+                "prefix_lang_id": "com"
+            },
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "media_file",
+        "standalone": false,
+        "prefix_lang_id": "mfdetails"
     },
     {
         "id": "action.file.encode",
@@ -1795,7 +3491,8 @@
                         "id": "veryslow"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": ""
             },
             {
                 "name": "Constant Rate Factor",
@@ -1837,7 +3534,8 @@
                         "id": "25"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": ""
             },
             {
                 "name": "Audio Bit Rate",
@@ -1875,7 +3573,8 @@
                         "id": "192"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": ""
             },
             {
                 "name": "Mix-down",
@@ -1893,14 +3592,119 @@
                         "id": "f"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Max Resolution",
+                "id": "ffmpeg_res",
+                "type": "select",
+                "default": "src",
+                "description": "Limit the output resolution; Source keeps the original dimensions",
+                "values": [
+                    {
+                        "name": "Source (no resize)",
+                        "id": "src"
+                    },
+                    {
+                        "name": "4K (3840px wide)",
+                        "id": "4k"
+                    },
+                    {
+                        "name": "2K (2048px wide)",
+                        "id": "2k"
+                    },
+                    {
+                        "name": "1080p (1920px wide)",
+                        "id": "1080"
+                    },
+                    {
+                        "name": "720p (1280px wide)",
+                        "id": "720"
+                    },
+                    {
+                        "name": "320p (568px wide)",
+                        "id": "320"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Postfix",
+                "id": "postfix",
+                "type": "string",
+                "description": "Suffix added before the extension (default: _enc)",
+                "values": [],
+                "prefix_lang_id": ""
+            },
+            {
+                "name": "Location",
+                "id": "dest",
+                "type": "select",
+                "default": "primary",
+                "description": "",
+                "values": [
+                    {
+                        "name": "Primary Disk",
+                        "id": "primary"
+                    },
+                    {
+                        "name": "Archive Disk",
+                        "id": "archive"
+                    }
+                ],
+                "prefix_lang_id": "media",
+                "adv": "Y"
+            },
+            {
+                "name": "Clean Up",
+                "id": "cleanup",
+                "type": "select",
+                "default": "keep",
+                "description": "What to do with the source file after a successful encode.",
+                "values": [
+                    {
+                        "name": "Keep",
+                        "id": "keep"
+                    },
+                    {
+                        "name": "Purge",
+                        "id": "purge"
+                    },
+                    {
+                        "name": "Rename",
+                        "id": "rename"
+                    }
+                ],
+                "prefix_lang_id": "",
+                "adv": "Y"
+            },
+            {
+                "name": "Local Encoding Only",
+                "id": "local_encoding_only",
+                "type": "select",
+                "default": "n",
+                "description": "Skip the remote encoder and encode locally (task weight 70).",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "",
+                "adv": "Y"
             },
             {
                 "name": "Logging Level",
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -1927,14 +3731,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -1945,7 +3750,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "media_file",
@@ -1970,7 +3776,7 @@
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -1997,14 +3803,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -2015,7 +3822,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "media_file",
@@ -2034,14 +3842,6 @@
                 "description": "The file to process",
                 "values": [],
                 "prefix_lang_id": "com"
-            },
-            {
-                "name": "Offset",
-                "id": "offset",
-                "type": "string",
-                "description": "Subtitle Offset in seconds",
-                "values": [],
-                "prefix_lang_id": ""
             },
             {
                 "name": "Preset",
@@ -2087,7 +3887,8 @@
                         "id": "veryslow"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": ""
             },
             {
                 "name": "Constant Rate Factor",
@@ -2129,7 +3930,8 @@
                         "id": "25"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": ""
             },
             {
                 "name": "Audio Bit Rate",
@@ -2167,7 +3969,8 @@
                         "id": "192"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": ""
             },
             {
                 "name": "Mix-down",
@@ -2185,14 +3988,127 @@
                         "id": "f"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Max Resolution",
+                "id": "ffmpeg_res",
+                "type": "select",
+                "default": "src",
+                "description": "Limit the output resolution; Source keeps the original dimensions",
+                "values": [
+                    {
+                        "name": "Source (no resize)",
+                        "id": "src"
+                    },
+                    {
+                        "name": "4K (3840px wide)",
+                        "id": "4k"
+                    },
+                    {
+                        "name": "2K (2048px wide)",
+                        "id": "2k"
+                    },
+                    {
+                        "name": "1080p (1920px wide)",
+                        "id": "1080"
+                    },
+                    {
+                        "name": "720p (1280px wide)",
+                        "id": "720"
+                    },
+                    {
+                        "name": "320p (568px wide)",
+                        "id": "320"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Offset",
+                "id": "offset",
+                "type": "string",
+                "description": "Subtitle Offset in seconds",
+                "values": [],
+                "prefix_lang_id": ""
+            },
+            {
+                "name": "Postfix",
+                "id": "postfix",
+                "type": "string",
+                "description": "Suffix added before the extension (default: _sub)",
+                "values": [],
+                "prefix_lang_id": ""
+            },
+            {
+                "name": "Location",
+                "id": "dest",
+                "type": "select",
+                "default": "primary",
+                "description": "",
+                "values": [
+                    {
+                        "name": "Primary Disk",
+                        "id": "primary"
+                    },
+                    {
+                        "name": "Archive Disk",
+                        "id": "archive"
+                    }
+                ],
+                "prefix_lang_id": "media",
+                "adv": "Y"
+            },
+            {
+                "name": "Clean Up",
+                "id": "cleanup",
+                "type": "select",
+                "default": "keep",
+                "description": "What to do with the source files after a successful encode.",
+                "values": [
+                    {
+                        "name": "Keep",
+                        "id": "keep"
+                    },
+                    {
+                        "name": "Purge",
+                        "id": "purge"
+                    },
+                    {
+                        "name": "Rename",
+                        "id": "rename"
+                    }
+                ],
+                "prefix_lang_id": "",
+                "adv": "Y"
+            },
+            {
+                "name": "Local Encoding Only",
+                "id": "local_encoding_only",
+                "type": "select",
+                "default": "n",
+                "description": "Skip the remote encoder and encode locally (task weight 70).",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "",
+                "adv": "Y"
             },
             {
                 "name": "Logging Level",
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -2219,14 +4135,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -2237,10 +4154,343 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "media_file",
+        "standalone": false,
+        "prefix_lang_id": "medsub"
+    },
+    {
+        "id": "action.files.subtitle",
+        "icon": "title",
+        "name": "Burn Subtitles",
+        "args": [
+            {
+                "name": "File ID",
+                "id": "file_id",
+                "type": "string",
+                "description": "The file to process",
+                "values": [],
+                "prefix_lang_id": "com"
+            },
+            {
+                "name": "Preset",
+                "id": "ffmpeg_preset",
+                "type": "select",
+                "default": "medium",
+                "description": "The presets prioritize encoding speed vs. compression efficiency (file size and quality). From fastest to slowest (and lowest to highest quality)",
+                "values": [
+                    {
+                        "name": "ultrafast: Minimal compression; very fast but produces large files.",
+                        "id": "ultrafast"
+                    },
+                    {
+                        "name": "superfast",
+                        "id": "superfast"
+                    },
+                    {
+                        "name": "veryfast",
+                        "id": "veryfast"
+                    },
+                    {
+                        "name": "faster",
+                        "id": "faster"
+                    },
+                    {
+                        "name": "fast",
+                        "id": "fast"
+                    },
+                    {
+                        "name": "medium (default): Balanced between speed and quality.",
+                        "id": "medium"
+                    },
+                    {
+                        "name": "slow",
+                        "id": "slow"
+                    },
+                    {
+                        "name": "slower",
+                        "id": "slower"
+                    },
+                    {
+                        "name": "veryslow: Maximum compression; slowest but produces smaller files with high quality.",
+                        "id": "veryslow"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Constant Rate Factor",
+                "id": "ffmpeg_crf",
+                "type": "select",
+                "default": "23",
+                "description": "Key parameter for controlling the quality and file size of videos",
+                "values": [
+                    {
+                        "name": "18 (Higher Quality)",
+                        "id": "18"
+                    },
+                    {
+                        "name": "19",
+                        "id": "19"
+                    },
+                    {
+                        "name": "20",
+                        "id": "20"
+                    },
+                    {
+                        "name": "21",
+                        "id": "21"
+                    },
+                    {
+                        "name": "22",
+                        "id": "22"
+                    },
+                    {
+                        "name": "23 (Default)",
+                        "id": "23"
+                    },
+                    {
+                        "name": "24",
+                        "id": "24"
+                    },
+                    {
+                        "name": "25 (Lower Quality)",
+                        "id": "25"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Audio Bit Rate",
+                "id": "ffmpeg_abr",
+                "type": "select",
+                "default": "128",
+                "description": "Key parameter for controlling the audio quality and file size of videos",
+                "values": [
+                    {
+                        "name": "64",
+                        "id": "64"
+                    },
+                    {
+                        "name": "80",
+                        "id": "80"
+                    },
+                    {
+                        "name": "96",
+                        "id": "96"
+                    },
+                    {
+                        "name": "112",
+                        "id": "112"
+                    },
+                    {
+                        "name": "128",
+                        "id": "128"
+                    },
+                    {
+                        "name": "160",
+                        "id": "160"
+                    },
+                    {
+                        "name": "192",
+                        "id": "192"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Mix-down",
+                "id": "ffmpeg_mix",
+                "type": "select",
+                "default": "f",
+                "description": "Key parameter for controlling the audio channels and file size of videos",
+                "values": [
+                    {
+                        "name": "Stereo",
+                        "id": "t"
+                    },
+                    {
+                        "name": "Mono",
+                        "id": "f"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Max Resolution",
+                "id": "ffmpeg_res",
+                "type": "select",
+                "default": "src",
+                "description": "Limit the output resolution; Source keeps the original dimensions",
+                "values": [
+                    {
+                        "name": "Source (no resize)",
+                        "id": "src"
+                    },
+                    {
+                        "name": "4K (3840px wide)",
+                        "id": "4k"
+                    },
+                    {
+                        "name": "2K (2048px wide)",
+                        "id": "2k"
+                    },
+                    {
+                        "name": "1080p (1920px wide)",
+                        "id": "1080"
+                    },
+                    {
+                        "name": "720p (1280px wide)",
+                        "id": "720"
+                    },
+                    {
+                        "name": "320p (568px wide)",
+                        "id": "320"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Offset",
+                "id": "offset",
+                "type": "string",
+                "description": "Subtitle Offset in seconds",
+                "values": [],
+                "prefix_lang_id": ""
+            },
+            {
+                "name": "Postfix",
+                "id": "postfix",
+                "type": "string",
+                "description": "Suffix added before the extension (default: _sub)",
+                "values": [],
+                "prefix_lang_id": ""
+            },
+            {
+                "name": "Location",
+                "id": "dest",
+                "type": "select",
+                "default": "primary",
+                "description": "",
+                "values": [
+                    {
+                        "name": "Primary Disk",
+                        "id": "primary"
+                    },
+                    {
+                        "name": "Archive Disk",
+                        "id": "archive"
+                    }
+                ],
+                "prefix_lang_id": "media",
+                "adv": "Y"
+            },
+            {
+                "name": "Clean Up",
+                "id": "cleanup",
+                "type": "select",
+                "default": "keep",
+                "description": "What to do with the source files after a successful encode.",
+                "values": [
+                    {
+                        "name": "Keep",
+                        "id": "keep"
+                    },
+                    {
+                        "name": "Purge",
+                        "id": "purge"
+                    },
+                    {
+                        "name": "Rename",
+                        "id": "rename"
+                    }
+                ],
+                "prefix_lang_id": "",
+                "adv": "Y"
+            },
+            {
+                "name": "Local Encoding Only",
+                "id": "local_encoding_only",
+                "type": "select",
+                "default": "n",
+                "description": "Skip the remote encoder and encode locally (task weight 70).",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "",
+                "adv": "Y"
+            },
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "media_files",
         "standalone": false,
         "prefix_lang_id": "medsub"
     },
@@ -2270,7 +4520,7 @@
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -2297,14 +4547,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -2315,7 +4566,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "media_file",
@@ -2348,7 +4600,7 @@
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -2375,14 +4627,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -2393,12 +4646,733 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "media_files",
         "standalone": false,
         "prefix_lang_id": "vtt2srt"
+    },
+    {
+        "id": "action.files.encode",
+        "icon": "play_arrow",
+        "name": "Encode Files",
+        "args": [
+            {
+                "name": "File ID",
+                "id": "file_id",
+                "type": "string",
+                "description": "The file to process",
+                "values": [],
+                "prefix_lang_id": "com"
+            },
+            {
+                "name": "Preset",
+                "id": "ffmpeg_preset",
+                "type": "select",
+                "default": "medium",
+                "description": "The presets prioritize encoding speed vs. compression efficiency (file size and quality). From fastest to slowest (and lowest to highest quality)",
+                "values": [
+                    {
+                        "name": "ultrafast: Minimal compression; very fast but produces large files.",
+                        "id": "ultrafast"
+                    },
+                    {
+                        "name": "superfast",
+                        "id": "superfast"
+                    },
+                    {
+                        "name": "veryfast",
+                        "id": "veryfast"
+                    },
+                    {
+                        "name": "faster",
+                        "id": "faster"
+                    },
+                    {
+                        "name": "fast",
+                        "id": "fast"
+                    },
+                    {
+                        "name": "medium (default): Balanced between speed and quality.",
+                        "id": "medium"
+                    },
+                    {
+                        "name": "slow",
+                        "id": "slow"
+                    },
+                    {
+                        "name": "slower",
+                        "id": "slower"
+                    },
+                    {
+                        "name": "veryslow: Maximum compression; slowest but produces smaller files with high quality.",
+                        "id": "veryslow"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Constant Rate Factor",
+                "id": "ffmpeg_crf",
+                "type": "select",
+                "default": "23",
+                "description": "Key parameter for controlling the quality and file size of videos",
+                "values": [
+                    {
+                        "name": "18 (Higher Quality)",
+                        "id": "18"
+                    },
+                    {
+                        "name": "19",
+                        "id": "19"
+                    },
+                    {
+                        "name": "20",
+                        "id": "20"
+                    },
+                    {
+                        "name": "21",
+                        "id": "21"
+                    },
+                    {
+                        "name": "22",
+                        "id": "22"
+                    },
+                    {
+                        "name": "23 (Default)",
+                        "id": "23"
+                    },
+                    {
+                        "name": "24",
+                        "id": "24"
+                    },
+                    {
+                        "name": "25 (Lower Quality)",
+                        "id": "25"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Audio Bit Rate",
+                "id": "ffmpeg_abr",
+                "type": "select",
+                "default": "128",
+                "description": "Key parameter for controlling the audio quality and file size of videos",
+                "values": [
+                    {
+                        "name": "64",
+                        "id": "64"
+                    },
+                    {
+                        "name": "80",
+                        "id": "80"
+                    },
+                    {
+                        "name": "96",
+                        "id": "96"
+                    },
+                    {
+                        "name": "112",
+                        "id": "112"
+                    },
+                    {
+                        "name": "128",
+                        "id": "128"
+                    },
+                    {
+                        "name": "160",
+                        "id": "160"
+                    },
+                    {
+                        "name": "192",
+                        "id": "192"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Mix-down",
+                "id": "ffmpeg_mix",
+                "type": "select",
+                "default": "f",
+                "description": "Key parameter for controlling the audio channels and file size of videos",
+                "values": [
+                    {
+                        "name": "Stereo",
+                        "id": "t"
+                    },
+                    {
+                        "name": "Mono",
+                        "id": "f"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Max Resolution",
+                "id": "ffmpeg_res",
+                "type": "select",
+                "default": "src",
+                "description": "Limit the output resolution; Source keeps the original dimensions",
+                "values": [
+                    {
+                        "name": "Source (no resize)",
+                        "id": "src"
+                    },
+                    {
+                        "name": "4K (3840px wide)",
+                        "id": "4k"
+                    },
+                    {
+                        "name": "2K (2048px wide)",
+                        "id": "2k"
+                    },
+                    {
+                        "name": "1080p (1920px wide)",
+                        "id": "1080"
+                    },
+                    {
+                        "name": "720p (1280px wide)",
+                        "id": "720"
+                    },
+                    {
+                        "name": "320p (568px wide)",
+                        "id": "320"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Postfix",
+                "id": "postfix",
+                "type": "string",
+                "description": "Suffix added before the extension (default: _enc)",
+                "values": [],
+                "prefix_lang_id": ""
+            },
+            {
+                "name": "Location",
+                "id": "dest",
+                "type": "select",
+                "default": "primary",
+                "description": "",
+                "values": [
+                    {
+                        "name": "Primary Disk",
+                        "id": "primary"
+                    },
+                    {
+                        "name": "Archive Disk",
+                        "id": "archive"
+                    }
+                ],
+                "prefix_lang_id": "media",
+                "adv": "Y"
+            },
+            {
+                "name": "Clean Up",
+                "id": "cleanup",
+                "type": "select",
+                "default": "keep",
+                "description": "What to do with the source file after a successful encode.",
+                "values": [
+                    {
+                        "name": "Keep",
+                        "id": "keep"
+                    },
+                    {
+                        "name": "Purge",
+                        "id": "purge"
+                    },
+                    {
+                        "name": "Rename",
+                        "id": "rename"
+                    }
+                ],
+                "prefix_lang_id": "",
+                "adv": "Y"
+            },
+            {
+                "name": "Local Encoding Only",
+                "id": "local_encoding_only",
+                "type": "select",
+                "default": "n",
+                "description": "Skip the remote encoder and encode locally (task weight 70).",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "",
+                "adv": "Y"
+            },
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "media_files",
+        "standalone": false,
+        "prefix_lang_id": "medencs"
+    },
+    {
+        "id": "action.files.merge",
+        "icon": "join_inner",
+        "name": "Merge Files",
+        "args": [
+            {
+                "name": "File ID",
+                "id": "file_id",
+                "type": "string",
+                "description": "The file to process",
+                "values": [],
+                "prefix_lang_id": "com"
+            },
+            {
+                "name": "Preset",
+                "id": "ffmpeg_preset",
+                "type": "select",
+                "default": "medium",
+                "description": "The presets prioritize encoding speed vs. compression efficiency (file size and quality). From fastest to slowest (and lowest to highest quality)",
+                "values": [
+                    {
+                        "name": "ultrafast: Minimal compression; very fast but produces large files.",
+                        "id": "ultrafast"
+                    },
+                    {
+                        "name": "superfast",
+                        "id": "superfast"
+                    },
+                    {
+                        "name": "veryfast",
+                        "id": "veryfast"
+                    },
+                    {
+                        "name": "faster",
+                        "id": "faster"
+                    },
+                    {
+                        "name": "fast",
+                        "id": "fast"
+                    },
+                    {
+                        "name": "medium (default): Balanced between speed and quality.",
+                        "id": "medium"
+                    },
+                    {
+                        "name": "slow",
+                        "id": "slow"
+                    },
+                    {
+                        "name": "slower",
+                        "id": "slower"
+                    },
+                    {
+                        "name": "veryslow: Maximum compression; slowest but produces smaller files with high quality.",
+                        "id": "veryslow"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Constant Rate Factor",
+                "id": "ffmpeg_crf",
+                "type": "select",
+                "default": "23",
+                "description": "Key parameter for controlling the quality and file size of videos",
+                "values": [
+                    {
+                        "name": "18 (Higher Quality)",
+                        "id": "18"
+                    },
+                    {
+                        "name": "19",
+                        "id": "19"
+                    },
+                    {
+                        "name": "20",
+                        "id": "20"
+                    },
+                    {
+                        "name": "21",
+                        "id": "21"
+                    },
+                    {
+                        "name": "22",
+                        "id": "22"
+                    },
+                    {
+                        "name": "23 (Default)",
+                        "id": "23"
+                    },
+                    {
+                        "name": "24",
+                        "id": "24"
+                    },
+                    {
+                        "name": "25 (Lower Quality)",
+                        "id": "25"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Audio Bit Rate",
+                "id": "ffmpeg_abr",
+                "type": "select",
+                "default": "128",
+                "description": "Key parameter for controlling the audio quality and file size of videos",
+                "values": [
+                    {
+                        "name": "64",
+                        "id": "64"
+                    },
+                    {
+                        "name": "80",
+                        "id": "80"
+                    },
+                    {
+                        "name": "96",
+                        "id": "96"
+                    },
+                    {
+                        "name": "112",
+                        "id": "112"
+                    },
+                    {
+                        "name": "128",
+                        "id": "128"
+                    },
+                    {
+                        "name": "160",
+                        "id": "160"
+                    },
+                    {
+                        "name": "192",
+                        "id": "192"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Mix-down",
+                "id": "ffmpeg_mix",
+                "type": "select",
+                "default": "f",
+                "description": "Key parameter for controlling the audio channels and file size of videos",
+                "values": [
+                    {
+                        "name": "Stereo",
+                        "id": "t"
+                    },
+                    {
+                        "name": "Mono",
+                        "id": "f"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Max Resolution",
+                "id": "ffmpeg_res",
+                "type": "select",
+                "default": "src",
+                "description": "Limit the output resolution; Source keeps the original dimensions",
+                "values": [
+                    {
+                        "name": "Source (no resize)",
+                        "id": "src"
+                    },
+                    {
+                        "name": "4K (3840px wide)",
+                        "id": "4k"
+                    },
+                    {
+                        "name": "2K (2048px wide)",
+                        "id": "2k"
+                    },
+                    {
+                        "name": "1080p (1920px wide)",
+                        "id": "1080"
+                    },
+                    {
+                        "name": "720p (1280px wide)",
+                        "id": "720"
+                    },
+                    {
+                        "name": "320p (568px wide)",
+                        "id": "320"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Postfix",
+                "id": "postfix",
+                "type": "string",
+                "description": "Suffix added before the extension (default: _merge)",
+                "values": [],
+                "prefix_lang_id": ""
+            },
+            {
+                "name": "Location",
+                "id": "dest",
+                "type": "select",
+                "default": "primary",
+                "description": "",
+                "values": [
+                    {
+                        "name": "Primary Disk",
+                        "id": "primary"
+                    },
+                    {
+                        "name": "Archive Disk",
+                        "id": "archive"
+                    }
+                ],
+                "prefix_lang_id": "media",
+                "adv": "Y"
+            },
+            {
+                "name": "Clean Up",
+                "id": "cleanup",
+                "type": "select",
+                "default": "keep",
+                "description": "What to do with the source files after a successful merge.",
+                "values": [
+                    {
+                        "name": "Keep",
+                        "id": "keep"
+                    },
+                    {
+                        "name": "Purge",
+                        "id": "purge"
+                    },
+                    {
+                        "name": "Rename",
+                        "id": "rename"
+                    }
+                ],
+                "prefix_lang_id": "",
+                "adv": "Y"
+            },
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "media_files",
+        "standalone": false,
+        "prefix_lang_id": "medmergs"
+    },
+    {
+        "id": "action.folder.info",
+        "icon": "folder",
+        "name": "Media Folder Info",
+        "args": [
+            {
+                "name": "Folder",
+                "id": "folder_id",
+                "type": "mfd",
+                "description": "Referenced folder",
+                "values": [],
+                "prefix_lang_id": "com"
+            },
+            {
+                "name": "Mode",
+                "id": "mode",
+                "type": "select",
+                "default": "default",
+                "description": "Report format",
+                "values": [
+                    {
+                        "name": "Detail",
+                        "id": "default"
+                    },
+                    {
+                        "name": "List",
+                        "id": "list"
+                    }
+                ],
+                "prefix_lang_id": "",
+                "adv": ""
+            },
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "media_folder",
+        "standalone": false,
+        "prefix_lang_id": "mediafolderinfo"
     },
     {
         "id": "action.folder.subtitle",
@@ -2457,7 +5431,8 @@
                         "id": "veryslow"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": ""
             },
             {
                 "name": "Constant Rate Factor",
@@ -2499,7 +5474,8 @@
                         "id": "25"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": ""
             },
             {
                 "name": "Audio Bit Rate",
@@ -2537,7 +5513,8 @@
                         "id": "192"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": ""
             },
             {
                 "name": "Mix-down",
@@ -2555,14 +5532,127 @@
                         "id": "f"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Max Resolution",
+                "id": "ffmpeg_res",
+                "type": "select",
+                "default": "src",
+                "description": "Limit the output resolution; Source keeps the original dimensions",
+                "values": [
+                    {
+                        "name": "Source (no resize)",
+                        "id": "src"
+                    },
+                    {
+                        "name": "4K (3840px wide)",
+                        "id": "4k"
+                    },
+                    {
+                        "name": "2K (2048px wide)",
+                        "id": "2k"
+                    },
+                    {
+                        "name": "1080p (1920px wide)",
+                        "id": "1080"
+                    },
+                    {
+                        "name": "720p (1280px wide)",
+                        "id": "720"
+                    },
+                    {
+                        "name": "320p (568px wide)",
+                        "id": "320"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": ""
+            },
+            {
+                "name": "Offset",
+                "id": "offset",
+                "type": "string",
+                "description": "Subtitle Offset in seconds",
+                "values": [],
+                "prefix_lang_id": ""
+            },
+            {
+                "name": "Postfix",
+                "id": "postfix",
+                "type": "string",
+                "description": "Suffix added before the extension (default: _sub)",
+                "values": [],
+                "prefix_lang_id": ""
+            },
+            {
+                "name": "Location",
+                "id": "dest",
+                "type": "select",
+                "default": "primary",
+                "description": "",
+                "values": [
+                    {
+                        "name": "Primary Disk",
+                        "id": "primary"
+                    },
+                    {
+                        "name": "Archive Disk",
+                        "id": "archive"
+                    }
+                ],
+                "prefix_lang_id": "media",
+                "adv": "Y"
+            },
+            {
+                "name": "Clean Up",
+                "id": "cleanup",
+                "type": "select",
+                "default": "keep",
+                "description": "What to do with the source files after a successful encode.",
+                "values": [
+                    {
+                        "name": "Keep",
+                        "id": "keep"
+                    },
+                    {
+                        "name": "Purge",
+                        "id": "purge"
+                    },
+                    {
+                        "name": "Rename",
+                        "id": "rename"
+                    }
+                ],
+                "prefix_lang_id": "",
+                "adv": "Y"
+            },
+            {
+                "name": "Local Encoding Only",
+                "id": "local_encoding_only",
+                "type": "select",
+                "default": "n",
+                "description": "Skip the remote encoder and encode locally (task weight 70).",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "",
+                "adv": "Y"
             },
             {
                 "name": "Logging Level",
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -2589,14 +5679,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -2607,7 +5698,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "media_folder",
@@ -2635,6 +5727,34 @@
                         "id": "y"
                     }
                 ],
+                "prefix_lang_id": "",
+                "adv": ""
+            },
+            {
+                "name": "Check files",
+                "id": "chkfiles",
+                "type": "select",
+                "default": "n",
+                "description": "Verify files are attached to a record.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "",
+                "adv": ""
+            },
+            {
+                "name": "Restore Folder",
+                "id": "restore_folder",
+                "type": "mfc",
+                "description": "Optional Folder to restore files to",
+                "values": [],
                 "prefix_lang_id": ""
             },
             {
@@ -2642,7 +5762,7 @@
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -2669,14 +5789,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -2687,7 +5808,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "media",
@@ -2723,14 +5845,15 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": ""
+                "prefix_lang_id": "",
+                "adv": ""
             },
             {
                 "name": "Logging Level",
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -2757,14 +5880,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -2775,7 +5899,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "media_folder",
@@ -2808,7 +5933,7 @@
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -2835,14 +5960,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -2853,7 +5979,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "media_folder",
@@ -2913,14 +6040,15 @@
                         "id": "90"
                     }
                 ],
-                "prefix_lang_id": ""
+                "prefix_lang_id": "",
+                "adv": ""
             },
             {
                 "name": "Logging Level",
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -2947,14 +6075,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -2965,7 +6094,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "media",
@@ -3033,14 +6163,15 @@
                         "id": "90"
                     }
                 ],
-                "prefix_lang_id": ""
+                "prefix_lang_id": "",
+                "adv": ""
             },
             {
                 "name": "Logging Level",
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -3067,14 +6198,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -3085,7 +6217,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "media_file",
@@ -3153,14 +6286,15 @@
                         "id": "90"
                     }
                 ],
-                "prefix_lang_id": ""
+                "prefix_lang_id": "",
+                "adv": ""
             },
             {
                 "name": "Logging Level",
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -3187,14 +6321,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -3205,7 +6340,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "media_files",
@@ -3241,7 +6377,8 @@
                         "id": "true"
                     }
                 ],
-                "prefix_lang_id": ""
+                "prefix_lang_id": "",
+                "adv": ""
             },
             {
                 "name": "Place",
@@ -3291,14 +6428,15 @@
                         "id": "90"
                     }
                 ],
-                "prefix_lang_id": ""
+                "prefix_lang_id": "",
+                "adv": ""
             },
             {
                 "name": "Logging Level",
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -3325,14 +6463,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -3343,7 +6482,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "media_folder",
@@ -3392,7 +6532,7 @@
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -3419,14 +6559,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -3437,11 +6578,204 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "media_folder",
         "standalone": false,
+        "prefix_lang_id": ""
+    },
+    {
+        "id": "action.refresh.scraper.cookies",
+        "icon": "refresh",
+        "name": "Refresh Scraper Cookies",
+        "args": [
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "utility",
+        "standalone": true,
+        "prefix_lang_id": "refresh_scraper_cookies"
+    },
+    {
+        "id": "action.restart.scraper",
+        "icon": "refresh",
+        "name": "Restart Scraper",
+        "args": [
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "utility",
+        "standalone": true,
+        "prefix_lang_id": "restart_scraper"
+    },
+    {
+        "id": "action.sync.folders",
+        "icon": "sync_alt",
+        "name": "Sync Content",
+        "args": [
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "series",
+        "standalone": true,
         "prefix_lang_id": ""
     },
     {
@@ -3454,7 +6788,7 @@
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -3481,14 +6815,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -3499,7 +6834,103 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            }
+        ],
+        "category": "utility",
+        "standalone": true,
+        "prefix_lang_id": ""
+    },
+    {
+        "id": "action.test.url",
+        "icon": "title",
+        "name": "Test URL",
+        "args": [
+            {
+                "name": "URL",
+                "id": "url",
+                "type": "string",
+                "values": [],
+                "description": ""
+            },
+            {
+                "name": "Referer",
+                "id": "referer",
+                "type": "string",
+                "values": [],
+                "description": ""
+            },
+            {
+                "name": "Content Type",
+                "id": "contentType",
+                "type": "select",
+                "default": "html",
+                "values": [
+                    {
+                        "id": "html",
+                        "name": "webpage"
+                    },
+                    {
+                        "id": "image",
+                        "name": "image"
+                    }
+                ],
+                "description": ""
+            },
+            {
+                "name": "Logging Level",
+                "id": "_logging_level",
+                "type": "select",
+                "default": "20",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
+                "values": [
+                    {
+                        "name": "Trace",
+                        "id": "0"
+                    },
+                    {
+                        "name": "Debug",
+                        "id": "10"
+                    },
+                    {
+                        "name": "Info",
+                        "id": "20"
+                    },
+                    {
+                        "name": "Warning",
+                        "id": "30"
+                    },
+                    {
+                        "name": "Error",
+                        "id": "40"
+                    },
+                    {
+                        "name": "Critical",
+                        "id": "50"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
+            },
+            {
+                "name": "Prevent Duplicate Tasks",
+                "id": "_duplicate_checking",
+                "type": "select",
+                "default": "y",
+                "description": "Skip the task if an identical task is already queued or running.",
+                "values": [
+                    {
+                        "name": "No",
+                        "id": "n"
+                    },
+                    {
+                        "name": "Yes",
+                        "id": "y"
+                    }
+                ],
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "utility",
@@ -3512,11 +6943,26 @@
         "name": "Wake Up PC",
         "args": [
             {
+                "name": "PC",
+                "id": "wake_pc_id",
+                "type": "select",
+                "default": "*",
+                "description": "Select the PC to wake, or * for all PCs.",
+                "values": [
+                    {
+                        "id": "*",
+                        "name": "All PCs"
+                    }
+                ],
+                "prefix_lang_id": "",
+                "adv": ""
+            },
+            {
                 "name": "Logging Level",
                 "id": "_logging_level",
                 "type": "select",
                 "default": "20",
-                "description": "",
+                "description": "Minimum logging level for the task (0=Trace, 10=Debug, 20=Info, 30=Warning, 40=Error, 50=Critical).",
                 "values": [
                     {
                         "name": "Trace",
@@ -3543,14 +6989,15 @@
                         "id": "50"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             },
             {
                 "name": "Prevent Duplicate Tasks",
                 "id": "_duplicate_checking",
                 "type": "select",
                 "default": "y",
-                "description": "",
+                "description": "Skip the task if an identical task is already queued or running.",
                 "values": [
                     {
                         "name": "No",
@@ -3561,7 +7008,8 @@
                         "id": "y"
                     }
                 ],
-                "prefix_lang_id": "com"
+                "prefix_lang_id": "com",
+                "adv": "Y"
             }
         ],
         "category": "utility",

@@ -1,96 +1,75 @@
-# Release — 2026.11.21
+# Release — 2026.12.09
 
-Big one. This commit is a squash of everything that piled up on the primary
-branch (117 files, ~13.6k lines), so instead of dozens of small commits you get
-one big one. If you want the full developer-facing inventory, it's in
-`changes.md`. Here's what you actually need to know.
+Smaller than last time, but some of it goes a long way. The developer-facing
+inventory is in `changes.md` (which also lists the four small fix commits that
+landed between releases and are part of this one). The highlights:
 
-## Books are WEBP now — and only WEBP
+## You can install the public server now
 
-The `SERVER.VOLUME.FORMAT` app property is gone. Book images are now always
-stored as lossless WEBP, no configuration. The conversion pipeline is stricter:
-oversized images get scaled down (width > 2048), images taller than WebP's
-hard limit (16383) get split into uniform slices, chapter folders get
-renumbered sequentially (`0001.webp`, …), non-image junk gets purged, and
-leftover slice temp files from crashed runs get cleaned up. Tall book scans
-no longer trip PIL's decompression-bomb guard either.
+There's a real installer: `install.py` clones both repos, builds the site,
+sets up the virtualenv, and writes a `start.py` runner that pulls both repos,
+rebuilds only when something actually changed, and restarts the server when it
+asks to (exit 69). There's an `admin`/`admin` first login on localhost,
+`--directory` and `--port` for placement, and `INSTALL.md` walks through all of
+it. `additional.py` fetches the optional tools — FFmpeg (apt on Linux,
+checksum-verified portable build on Windows) and the Lexiforest
+curl-impersonate release, SHA-256-verified. If you want it running as a
+service, `start.py +service` registers a Windows service (WinSW, Network
+Service) or a systemd unit, and `-service` takes it back out.
 
-## Books have alt names, keys, and proper manual management
+## Chrome 116 curl now works on Windows
 
-Each book can carry an `alt_name` (searchable) plus a key/value store for
-book-specific data. And there's finally real manual book management: create,
-update, and remove books; manage per-book keys and bookmarks; split, merge,
-and remove chapter images; upload and download individual chapters; scan for
-pHash duplicates; and list books by type and processors.
+Everything curl-based (the "Google Curl Downloader", the Ex HLS batch
+downloader, remote book downloads) used to hard-stop on non-Linux machines.
+It now looks for a native `curl-impersonate` executable (the `--compressed
+--impersonate chrome116` flags, or the old `curl_chrome116` wrapper on Linux),
+and on Windows it's gated behind a new `SERVER.WINDOWS.CURL116.ENABLED`
+property (default off — set it to `1` and restart). Plugins advertise
+themselves as unavailable when the binary isn't there instead of pretending
+and failing at runtime.
 
-## Media: date ranges, folder keys, and `last_date`
+## Controller tasks — plugins that run plugins
 
-New `/media/list/by-date` endpoint pulls files created in a date range with
-paging and sorting. Media folders get their own key/value store (this is where
-`SSH_PATH` / `SSH_REGEX` live for SFTP sync). Folders now track `last_date`,
-which gets bumped on file/note uploads and downloads, and DA/DD folder sorts
-use it — so "recently active" folders actually sort that way. Viewers can now
-report progress on media files (previously a manage-only permission).
+New `controller_utils` framework: a controller task can issue sub-tasks to
+other plugins (seeded from their effective defaults and user `PLUGIN.DEFAULT.*`
+overrides, validated by the plugin's own rules), wait for them, mirror their
+warnings and errors into its own log, and report per-sub-task state in the task
+status. Controllers are mutually exclusive — one at a time — while their
+sub-tasks run freely on the worker pool. Cancellation pulls queued sub-tasks
+and stops running ones.
 
-## Downloads try harder
+The first controller is the **Media File Fixer** (per media folder): it muxes
+`<base>` + `<base>-A` video pairs, burns `<base>.vtt`/`.srt` companions into
+their videos, encodes whatever still has no preview, and only then normalizes
+the file names — and only when nothing failed. A dangling audio file (no video
+counterpart) is left in place and reported at the end.
 
-Download URLs (`URL` / `Origin`) can now be `;`-separated lists and each
-source is tried in order with a randomised delay, rejecting Cloudflare blocks
-and zero-length files — same treatment for HLS captures. The Ex HLS plugin can
-now batch-download segments in parallel via `curl` (optional HTTP/2) and
-validates what it got. Tracker payloads can carry multiple streams/subtitles
-per group, VTT files land with priority so they're there first, and there's a
-standalone tracker variant with a default folder.
+## Device keys for API access
 
-## Encoding: remote-first with a local fallback
-
-Video encoding has a new Max Resolution argument (up to 4K source) and a
-"Local Encoding Only" toggle. When an encoder service is configured, encodes
-go remote (upload → ticket polling → streamed download), retried up to 5 times
-before falling back to local, and the task weight drops while waiting remotely.
-Defreeze does the same remote-first treatment when configured, and has proper
-tuning arguments now.
-
-## A lot of new plugins
-
-* **Book:** audit (aspect ratios, splits, pHash duplicates), auto-split of
-  tall scroll images, cross-chapter duplicate detection, max-size resizer,
-  image merger, and lossless chapter refresh for corrupt data.
-* **Media:** file merge (best video + best audio via ffprobe), stream-copy
-  mux (no re-encode), ffprobe details report, folder info report, SFTP key
-  initialiser, filename normaliser, one-way SFTP folder sync, and a whole
-  series-library SFTP push.
-* **General:** remote scraper restart and cookie-refresh.
-* Every existing plugin got AI descriptions, and there are two new endpoints
-  (`/plugin/list/ai`, `/plugin/describe`) so an AI agent can discover and
-  describe available plugins on its own.
-
-## Task manager you can actually watch
-
-Workers now have names, status, and uptime. Tasks report progress (optionally
-based on expected file count) and expose their temp-folder contents. Task logs
-are paged in the status endpoint, and there's a new download endpoint that
-gives you the full log as a Markdown table or JSON attachment. Finished tasks
-can be purged, and the scheduler is lock-aware: a task blocked on a lock gets
-skipped so other workers stay busy instead of the whole queue stalling.
-
-## Remote "limited scraper"
-
-New `LIMITED.SCRAPER.HOST` / `LIMITED.SCRAPER.PORT` app properties. Remote
-book downloads now send batches of image URLs to the scraper (parallel
-`curl_chrome116`, Linux only), the returned zip archives get extracted, and
-the book's alt name gets stored as a book key.
+Admins can now create named device keys per user (shown once, then listable
+with their last-used timestamp, or deletable). Anything that needs to talk to
+the server without a browser can `POST /auth/device-key-login` with the key
+and get a normal JWT session. Handy for the tracker extension, scripts, and
+friends' scrapers.
 
 ## Smaller stuff
 
-* JWT tokens now carry the user group id on auth and renewal.
-* Wake-on-LAN supports multiple PCs (`NAME@MAC;NAME@MAC`) with a PC selector
-  argument (`*` = all).
-* `book_info` gains modes: export the book list as JSON, a top-50-stale
-  markdown table, and a priority-ranked continue-reading list.
-* `book_update_contents` gains a Book Scope argument (All / Local / Remote)
-  and skips local books without valid headers with a report instead of failing.
-* New dependencies: `requests-toolbelt` (multipart uploads to the remote
-  encoder) and `imagehash` (pHash/dHash/aHash).
-* Docs: per-plugin documentation under `docs/plugins/` plus reference pages for
-  the auth, media, process, and volume routes.
+* Tracker payloads now accept a plain `m3u8` (video-only) group type alongside
+  the vtt and audio ones.
+* Mux results no longer burn a preview thumbnail — the file just gets muxed
+  and registered.
+* `plugins.json` manifest regenerated with all the new actions registered
+  (36 → 58) and the shared logging/duplicate-check args documented.
+* Pillow bumped 10 → 13, PyJWT 2.8 → 2.15.
+* New regression test for the encrypted-segment rename in the Ex HLS downloader.
+
+## Fixes since last release (already in git history, part of this release)
+
+* Range headers: out-of-bounds and suffix ranges handled properly.
+* m3u8 rewrite: relative key/map URIs and tags after `#EXTINF` no longer
+  mangled.
+* Encrypted m3u8 segments are now renamed to the name the rewritten playlist
+  actually references (they used to be left as `.mp4` and the playlist pointed
+  at nothing).
+* yt-music: when Split finds no chapters, the original file names are kept
+  instead of getting mangled.

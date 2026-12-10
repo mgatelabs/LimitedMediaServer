@@ -350,7 +350,8 @@ def get_all_task_status_extra_method(user_detail, extra_method_call):
                 "folder_img": task.ref_folder_preview,
                 "folder_name": task.ref_folder_name,
                 "priority": task.priority,
-                "weight": task.weight
+                "weight": task.weight,
+                "sub_tasks": task.get_sub_tasks()
             })
 
         total_items = len(result)
@@ -423,7 +424,8 @@ def get_all_task_status_extra_method(user_detail, extra_method_call):
                 "folder_name": task.ref_folder_name,
                 "folder_img": task.ref_folder_preview,
                 "priority": task.priority,
-                "weight": task.weight
+                "weight": task.weight,
+                "sub_tasks": task.get_sub_tasks()
             })
 
         msg = None
@@ -505,6 +507,7 @@ def get_task_status(task_id):
             "folder_id": task.ref_folder_id,
             "priority": task.priority,
             "weight": task.weight,
+            "sub_tasks": task.get_sub_tasks(),
             "files": []
         }
 

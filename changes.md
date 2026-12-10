@@ -1,163 +1,89 @@
-# Changes — 2026.11.21
+# Changes — 2026.12.09
 
-Squash of the outstanding primary-branch work: 117 files, ~13.6k insertions.
+Squash of the outstanding primary-branch work: 18 files modified, 6 new,
+~4.8k insertions (mostly the regenerated `plugins.json` manifest).
 This document is a developer-facing inventory of what changed and where.
+It also covers the four fix commits that landed since `2026.11.21` and were
+not part of a release yet (section 9).
 
 ---
 
-## 1. AI plugin discovery
+## 1. Installer and runner (new)
 
-* `plugin_system.py`
-  * `ActionPlugin` gains `AI_QUICK_DESCRIPTION` / `AI_LONG_DESCRIPTION` class attributes and an `available_to_menu` flag (`is_available_to_menu()`).
-  * New helpers: `effective_arg_default()` (honours `PLUGIN.DEFAULT.*` overrides), `build_ai_arg()`, `ai_args_for_plugin()`, `ai_usage_notes()`.
-* `plugin_routes.py`
-  * New endpoint `POST /plugin/list/ai` — lists every ready, menu-visible, user-authorized plugin with id, name, category, standalone flag, quick description and argument definitions (with effective defaults).
-  * New endpoint `POST /plugin/describe` — full AI description + usage notes + args for one plugin by id.
-  * `POST /plugin/list` (book actions) now also respects `is_available_to_menu()`.
-* Every plugin class across `plugins/` was annotated with `AI_QUICK_DESCRIPTION` and `AI_LONG_DESCRIPTION`.
+* `install.py` (new) — one-command public install for Windows and Linux:
+  * Checks Python 3.11/3.12 (installer), git ≥ 2, node ≥ 20.19, npm ≥ 7.
+  * Clones `LimitedMediaServer` → `server/` and `LimitedMediaServerSite` → `site/` (depth 1), creates `server/.venv`.
+  * Writes `start.py` (the runner, embedded as a string) and runs `--prepare-only`: builds the site with npm and copies the browser into `server/static/browser`, installs `requirements.txt`.
+  * Initialises the database with the default app properties (port, primary/archive/temp/volume folders under `media/`).
+  * Runner loop: `git pull --ff-only` the site, rebuild only when its revision changed; pull the server, refresh requirements only when its revision changed; run `server.py`. Exit code 69 (Restart Server action) re-runs the whole update+launch sequence; `-localonly` binds to 127.0.0.1.
+  * Service mode: `+service`/`-service` install/unregister a Windows service (WinSW 2.12, Network Service account, delayed auto-start, icacls grants for the install dir, `tools/` on the service PATH) or a systemd unit (runs as the install dir's owner); `--update` replaces an existing `start.py` in place.
+* `INSTALL.md` (new) — install documentation: prerequisites, PowerShell/Linux install commands, first login (`admin`/`admin` with `-localonly`), media tools, Windows/Linux service setup, updating the runner.
+* `additional.py` (new) — optional media-tools helper for an existing install:
+  * FFmpeg via apt on Linux (sudo when needed); checksum-verified portable gyan.dev build into `tools/` on x64 Windows.
+  * curl-impersonate v2.4.1 (Lexiforest), SHA-256-verified release per architecture (linux aarch64 64/32-bit, linux x86_64, win32 arm64/x86_64) into `tools/`.
+  * `yt-dlp[default]` installed into the server venv; tool verification against PATH.
 
-## 2. Key/value stores and book alt name (data layer)
+## 2. Chrome 116 curl on Windows
 
-* `db.py`
-  * New models `BookKeyValue` (unique per book+key+purpose) and `MediaFolderKeyValue` (unique per folder+key+purpose), both cascade-deleted with their parent.
-  * New `Book.alt_name` column (+ `ensure_schema` migration) and `get_keys_for_purpose()` on both `Book` and `MediaFolder`.
-* `constants.py`
-  * `BOOK_KEY_PURPOSE_ALT_VALUE = 1`, `MEDIA_FOLDER_KEY_PURPOSE_DEFAULT = 1`.
-* `volume_queries.py` / `media_queries.py`
-  * New CRUD: `find_book_key_values`, `find_book_key_value`, `add_book_key_value`, `update_book_key_value`, `remove_book_key_value`, and the media-folder equivalents.
-* `volume_queries.py`
-  * Book search (`_build_books_query`, `_build_books_with_progress_query`, `list_books_for_rating`, `count_books_for_rating`) now also matches `Book.alt_name` and accepts `filter_type` (style) and `processors` filters.
-  * `upsert_book()` now requires `alt_name`.
+* `constants.py` — new app property `SERVER.WINDOWS.CURL116.ENABLED`.
+* `server.py` / `app_queries.py` — property registered (0/1, validated, restart required) with `get_windows_curl116_enabled()`; `curl_utils.configure_windows_curl116()` is called at startup.
+* `curl_utils.py`
+  * New `curl116_command()` — resolves the executable: native `curl-impersonate(.exe)` on PATH (with `--compressed --impersonate chrome116`) or the `curl_chrome116` wrapper on Linux; on Windows only when the property is enabled. `curl116_available()` helper.
+  * All five curl wrappers (`custom_curl_get`, `adv_curl_get`, `custom_curl_get_raw`, `custom_curl_headers`, `custom_curl_post`) now use it instead of a hard `platform.system() != 'Linux'` check, and report "Chrome 116 curl is disabled or unavailable" through the task wrapper.
+* `batch_curl.py` — `download_image_batch()` builds from `curl116_command()` instead of hard-coding the Linux `curl_chrome116` binary; `--http2` is now appended after the base command.
+* Readiness gates switch from `platform.system()` to `curl116_available()`:
+  * `plugins/media_download_file.py` — the "Google Curl Downloader" option only appears when curl-116 is available.
+  * `plugins/media_download_m3u8_ex.py` — both Ex variants' `is_ready()`.
+  * `plugins/book_volume_processing.py` — the HTTP/2 batch download path.
 
-## 3. Volume routes (manual book management)
+## 3. Controller task framework
 
-* `volume_routes.py`
-  * New book management endpoints: `/volume/details`, `/volume/new`, `/volume/update`, `/volume/remove`.
-  * New book key endpoints: `/volume/keys/list|get|insert|update|delete|gen`.
-  * New bookmark endpoints: `/volume/bookmarks/list|add|remove`.
-  * New `/volume/list/history`.
-  * New image/chapter surgery endpoints: `/volume/remove/image`, `/volume/merge/image`, `/volume/split/image`, `/volume/split/image/multi`, `/volume/remove/chapter`.
-  * New `/volume/download/chapter/<book_folder>/<chapter_name>` and `/volume/upload/chapter`.
-  * New `/volume/list/processors` and `/volume/scan/duplicates` (pHash duplicate scan).
-  * Book listing now supports `filter_type` and `processors` request parameters.
+* `controller_utils.py` (new)
+  * `ActionControllerPlugin` — `IS_CONTROLLER` marker and `get_controller_lock_key()`; all controllers share `CONTROLLER_LOCK_KEY`, so while one controller runs, no other controller runs (the TaskManager skips lock-blocked tasks) while sub-tasks and ordinary tasks keep running on the worker pool.
+  * Domain bases: `ActionMediaControllerPlugin`, `ActionMediaFolderControllerPlugin`, `ActionVolumeControllerPlugin`, `ActionBookControllerPlugin` (domain base + controller marker).
+  * `ControllerJob(TaskWrapper)`:
+    * `issue_task()` — seeds args from the target plugin's effective defaults (declared defaults + `PLUGIN.DEFAULT.*` overrides, synthetic `_*` args excluded), applies explicit overrides, validates through the plugin's own `process_action_args`, creates and queues the task; rejects nesting a controller in a controller and strips the controller lock from sub-tasks (deadlock guard); honours the parent user's feature flags.
+    * `wait_for_tasks()` — polls the TaskManager, tracks per-sub-task state/progress, mirrors the sub-task's warnings and errors into the parent log (`[sub <id>] …`), reports a summary, supports timeouts and cancellation (queued sub-tasks are purged, running ones cancelled).
+* `thread_utils.py` — `TaskWrapper.sub_tasks` list and `get_sub_tasks()` (public view without `_` bookkeeping keys).
+* `process_routes.py` — task status payloads now include `sub_tasks`.
+* `plugin_utils.py` — the controller base classes are excluded from plugin discovery.
 
-## 4. Media routes
+## 4. Media File Fixer plugin (first controller)
 
-* `media_routes.py`
-  * New endpoint `POST /media/list/by-date` — files created within a `start_date`/`end_date` (YYYYMMDD) range, with paging and sorting.
-  * New folder key endpoints: `/media/keys/list|get|insert|update|delete` (gated on folder rating + group access via `_acquire_folder_for_access`).
-  * `POST /media/file/progress` is now `VIEW_MEDIA` (was `MANAGE_MEDIA`) so viewers can report progress.
-  * DA/DD folder sorts now use `MediaFolder.last_date`; folder info includes `id`.
-  * File and note uploads now bump the folder's `last_date`.
+* `plugins/media_file_fixer.py` (new) — `action.folder.file_fixer`, `MANAGE_MEDIA`, weight 1, holds the controller lock for the whole run; argument: Audio Suffix (default `-A`).
+  * Pass 1 (mux): each `<base>` video with a `<base>-A` audio companion → `action.files.mux`.
+  * Pass 2 (subtitles): each video with a `<base>.vtt`/`.srt` companion → `action.file.subtitle` with cleanup purge (the subtitled `_sub` file with preview is the finished file).
+  * Pass 3 (encode): each video that still has no preview → `action.file.encode` with cleanup purge (successful subtitle burns are skipped).
+  * Pass 4 (normalize): `action.folder.normalize.names` only when nothing failed — no failed/cancelled sub-tasks and no dangling audio files; otherwise skipped and the task finishes as a warning.
+  * The folder is refetched (session expired) after each pass; a dangling audio file (no video counterpart) is never touched and is reported at the end.
 
-## 5. Task manager and process routes
+## 5. Device keys (API authentication)
 
-* `thread_utils.py`
-  * Workers are named (rotating list of 32 names, generation suffix on reuse) and report `status` (idle/running/waiting/dead), `last_seen` and uptime.
-  * `TaskManager` now takes a `key_lock_manager`; queue scheduling is lock-aware — a weight-blocked top task blocks the queue (capacity-fill semantics preserved) while lock-blocked tasks are skipped so other workers stay busy.
-  * `has_task()` and `get_task_by_id()` now also consider running tasks; new `purge_task()`.
-  * `TaskWrapper` gains `ref_folder_name`, `temp_folder_path`, `expected_files_count`, `expected_files_as_progress`, and `get_progress()` (file-count based progress when configured).
-  * All log methods accept `_markdown` / `_json` flags; entries are tagged with a `fmt` field (`txt`/`md`/`json`); TRACE lines are also mirrored to the standard logging stream.
-* `file_utils.py`
-  * `temporary_folder()` now publishes the path on the task wrapper (`temp_folder_path`) so tasks can report progress and the UI can list files.
-* `process_routes.py`
-  * `POST /process/status/<task_id>` — paged log output (`log_page`/`log_page_size`), `log_total`/`log_pages`, and optional `include_files=1` to list the task's temp-folder contents; tasks now expose `folder_name` and computed progress.
-  * New `POST /process/log/download/<task_id>` — downloads the full task log as Markdown (table) or JSON attachment.
-  * New `DELETE /process/purge/<task_id>` — removes a finished/queued task.
-  * Worker loop uses idle backoff (1s→10s) and proper status transitions; removed the old `position` bookkeeping.
+* `db.py` — new `UserDeviceKey` model: `user_id` FK, human-readable `name`, unique 128-char `key`, `created`, `last_used`; cascade-deleted with the user.
+* `app_queries.py` — `find_all_device_keys()`, `find_device_key_by_key()`.
+* `app_routes.py` (all `MANAGE_APP`)
+  * `POST /admin/new/device_key` — generates a 64-byte secure token for a user; the key is returned once.
+  * `POST /admin/list/device_keys` — all keys with id, uid, name, created, last_used.
+  * `POST /admin/remove/device_key` — delete by id.
+* `auth_routes.py` — `POST /auth/device-key-login`: exchanges a device key for a normal JWT session (`generate_auth_result`) and bumps `last_used`.
 
-## 6. Book image pipeline (always WEBP)
+## 6. Plugin updates
 
-* `server.py` / `app_queries.py`
-  * The `SERVER.VOLUME.FORMAT` app property is removed; volume image format is now hard-coded to `WEBP` everywhere (`get_volume_format()` returns `WEBP`).
-* `image_utils.py`
-  * `convert_images_to_format()` always rewrites to **lossless WEBP**: RGBA/CMYK → RGB, 1-bit → grayscale when scaling, width > 2048 scaled down, height > 16383 (WebP hard limit) split into uniform slices, then the folder is renumbered sequentially (`0001.webp`, …).
-  * Non-image files are purged from chapter folders; leftover `___*` slice temp files from crashed runs are cleaned up; truncated images are tolerated (`LOAD_TRUNCATED_IMAGES`).
-  * `Image.MAX_IMAGE_PIXELS = None` (tall book scans no longer trip PIL's decompression-bomb guard).
-  * `merge_two_images()` supports horizontal merging and scales mismatched dimensions instead of failing.
-  * New `split_image_into_pieces()` (crop at pixel offsets → WEBP temp pieces).
-* `image_hashing.py` (new module) — SHA256 + pHash/dHash/aHash image details, chapter scanning, and pHash duplicate matching (`PHASH_DUPLICATE_THRESHOLD = 10`).
-* Book processor default storage format changed `PNG` → `WEBP` in `plugin_system.py`, `processor_core.py` and the book plugins.
-* `GenericBasicProcessor.py` — falls back through WebP → JPEG → **JPG** image extraction (`extract_jpg_strings`).
+* `plugins/media_download_tracker.py` — new `m3u8` group type (video-only HLS) alongside `m3u8_vtt` and `m3u8_audio`; AI descriptions updated; a payload that produces exactly one job returns that job instead of a one-element list.
+* `plugins/media_file_mux.py` — the mux result no longer gets a preview thumbnail generated; AI description updated to match.
+* `plugins.json` — manifest regenerated: 36 → 58 actions (all new plugins registered), `_logging_level` / `_duplicate_checking` args now carry descriptions and `adv: Y`.
 
-## 7. New book plugins
+## 7. Dependencies
 
-| Plugin | Purpose |
-|---|---|
-| `plugins/book_audit.py` | Read-only audit: wrong aspect ratios, split images, duplicate books/chapters (pHash), decimal-chapter grouping |
-| `plugins/book_auto_split.py` | Splits tall scroll-style images into uniform slices (destructive) |
-| `plugins/book_deduplicate_handler.py` | Detects duplicate pages across a book's chapters (pHash) |
-| `plugins/book_max_size.py` | Resizes oversized chapter images to a max width/height |
-| `plugins/book_merge_images.py` | Stacks listed chapter images into single vertical WEBP pages (destructive) |
-| `plugins/book_refresh_chapter.py` | Lossless re-save of one chapter's images to repair corrupt data |
+* `requirements.txt` — Pillow 10.4 → 13.0, PyJWT 2.8 → 2.15.1.
 
-## 8. Remote "limited scraper" support
+## 8. Tests
 
-* `constants.py` / `server.py` / `app_queries.py`
-  * New app properties `LIMITED.SCRAPER.HOST` and `LIMITED.SCRAPER.PORT` (+ getters).
-* `processors/processor_core.py`
-  * New `CustomDownloadInterface` methods: `is_remote_process()`, `get_remote_scrape_key_names()`, `is_valid_url()`, `allow_http2()`.
-* `plugins/book_volume_processing.py`
-  * Remote book downloads: batches of image URLs are sent to the scraper (batch curl), returned zip archives are extracted, and the book's alt name is stored as a `BookKeyValue` (`BOOK_KEY_PURPOSE_ALT_VALUE`).
-* `batch_curl.py` (new) — `download_image_batch()` driving `curl_chrome116` in parallel with per-URL JSON write-out (Linux only), with HTTP/2 support.
-* New plugins:
-  * `plugins/general_restart_scraper.py` — fire-and-forget restart of the configured scraper.
-  * `plugins/general_refresh_scraper_cookies.py` — submits a cookie-refresh job to the scraper.
+* `test_media_download_m3u8_ex.py` (new) — regression tests for `_validate_downloaded_segments`: encrypted segments are renamed to the `.ts` name the rewritten playlist references; unencrypted segments are renamed to the ffprobe-determined extension.
 
-## 9. Download improvements
+## 9. Fix commits already in history since 2026.11.21 (part of this release)
 
-* `plugins/media_download_file.py`
-  * Multi-URL fallback: `URL`/`Origin` may be `;`-separated lists; each source is tried in order (with a randomised delay between attempts), rejecting Cloudflare blocks and zero-length files; bumps folder `last_date`.
-* `plugins/media_download_m3u8.py` — same multi-URL fallback for ffmpeg HLS capture; clearer failure logging.
-* `plugins/media_download_m3u8_ex.py`
-  * HLS segment batch downloading via `batch_curl` (parallel, optional HTTP/2), downloaded-segment validation, Cloudflare retry path, and tracker-payload logging.
-  * New HTTP2 argument on both Ex plugin variants.
-* `plugins/media_download_tracker.py`
-  * Payload groups may now carry multiple STREAM/SUBTITLE items; new `m3u8_audio` group type; VTT downloads get priority 1 so they land first; `mp3`/`mp4`/`vtt` groups handled as direct files; new standalone (global) variant with a Default Folder argument; HTTP2 argument.
-* `plugins/media_download_yt.py` / `media_download_yt_music.py` — bump the destination folder's `last_date` after ingest; AI descriptions.
-
-## 10. Media encoding
-
-* `media_encoder_util.py` (new) — `remote_encode()` / `remote_defreeze()` against the configured encoder service: `MultipartEncoder` upload, ticket polling, streamed result download, task weight dropped to 2 while waiting remotely.
-* `ffmpeg_utils.py`
-  * New "Max Resolution" encode argument (`src`/4k/2k/1080/720/320) with `_build_scale_filter()`; replaces the old hard-coded 3840 cap (and fixes the inverted subtitles/scale branch).
-  * `encode_video()` tries the remote encoder up to 5 times (5–8 s delays) before falling back to local; new `local_only` flag; local encode takes weight 70.
-  * New `probe_media()` (raw ffprobe JSON); `get_media_info()` renders a Markdown report when `print_details` is set.
-* `plugins/media_file_encode.py` — Max Resolution, Location (primary/archive) and "Local Encoding Only" arguments; preview generation for the new file.
-* `plugins/media_file_subtitle.py` — new folder-scope variant; "Local Encoding Only" support.
-* `plugins/media_defreeze.py` — tuning arguments (Freeze dB, Silence Noise, Min Duration, Force Encode); submits to the remote encoder when configured, else local `cut_gaps`; weight 20.
-
-## 11. New media plugins
-
-| Plugin | Purpose |
-|---|---|
-| `plugins/media_file_merge.py` | Merges a set of videos into one H.264 MP4, picking the best video + best audio stream via ffprobe |
-| `plugins/media_file_mux.py` | Stream-copies video from one file + audio from another into one MP4 (no re-encode); deletes sources |
-| `plugins/media_file_details_handler.py` | ffprobe container/stream report + basic file properties |
-| `plugins/media_folder_info.py` | Markdown report of every file in a folder |
-| `plugins/media_initialize_keys.py` | Creates the `SSH_PATH` / `SSH_REGEX` key values a folder needs for SFTP sync |
-| `plugins/media_normalize_names_folder.py` | Normalizes episode-named filenames in a folder |
-| `plugins/media_sync_folders.py` | One-way SFTP sync of every folder with an `SSH_PATH` key (optional `SSH_REGEX` per-folder filter) |
-| `plugins/series_action_sync.py` | SFTP push of the whole video-series library (SERIES_OUT / VIDEO_ARCHIVE) to a remote host |
-
-## 12. Auth and app configuration
-
-* `auth_routes.py` / `auth_utils.py` — JWT tokens now carry the user group id (`gid`) on both initial authentication and renewal.
-* `app_utils.py` — new `value_is_mac_list()` validator (`NAME@MAC;NAME@MAC`, bare MACs allowed).
-* `plugins/general_wake_pc.py` — supports multiple configured PCs; new PC selector argument (`*` = all); property description updated.
-
-## 13. Plugin behaviour updates
-
-* `plugins/book_info.py` — new Mode argument: `export_to_json` (book list as JSON), `top_50_stale` (markdown table), `continue_reading_10` (priority-ranked continue-reading list).
-* `plugins/book_update_contents.py` — new Book Scope argument (All / Local / Remote); single-chapter action gains Allow Remote; local books without valid headers are skipped with a `RunReport` instead of failing.
-* `plugins/general_test.py` — reports progress over its 60 s run.
-* `plugin_methods.py` — new shared `FFMPEG_LOCAL_ONLY` argument; logging/duplicate-checking arguments now carry descriptions.
-
-## 14. Documentation
-
-* New `docs/` reference: `auth_routes.md`, `media_routes.md`, `process_routes.md`, `volume_routes.md`, `plugins.md`, `raspberry.md`, `image_hash.md`, `image_hashing.md`.
-* New `docs/plugins/format.md` defining the per-plugin doc format, plus one doc file per plugin under `docs/plugins/{book,media,general}/`.
-
-## 15. Dependencies
-
-* `requirements.txt` — added `requests-toolbelt~=1.0.0` (multipart encoder for the remote encoder) and `imagehash~=4.3.1` (pHash/dHash/aHash).
+* `08440f0` — Fix Range header handling for out-of-bounds and suffix ranges (`media_utils.py`, + test).
+* `8fce28f` — Fix m3u8 rewrite of relative key/map URIs and tags after `#EXTINF` (`m3u8_parser.py`, + tests).
+* `eae7d39` — Rename encrypted m3u8 segments to the name the playlist uses (`media_download_m3u8_ex.py`; regression test in this batch, section 8).
+* `44e33d2` — Keep yt music file names when Split finds no chapters (`media_download_yt_music.py`, + test).

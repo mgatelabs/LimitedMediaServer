@@ -6,11 +6,11 @@ from sqlalchemy.exc import IntegrityError
 from werkzeug.security import generate_password_hash, check_password_hash
 
 from app_queries import update_user_features, update_user_limit, update_user_group, find_all_hard_sessions, \
-    find_my_hard_sessions
+    find_my_hard_sessions, find_all_device_keys
 from auth_utils import feature_required, feature_required_silent, shall_authenticate_user, get_uid
 from common_utils import generate_failure_response, generate_success_response
 from constants import PROPERTY_DEFINITIONS
-from db import db, User, AppProperties, UserLimit, UserGroup, UserHardSession
+from db import db, User, AppProperties, UserLimit, UserGroup, UserHardSession, UserDeviceKey
 from feature_flags import MANAGE_APP, SUPER_ADMIN, HARD_SESSIONS
 from messages import msg_invalid_parameter, msg_action_failed_missing, msg_missing_parameter, msg_server_error, \
     msg_operation_complete, msg_action_cancelled_wrong, msg_no_operation, msg_mismatched_parameters
@@ -530,3 +530,74 @@ def delete_my_hard_session(user_details):
     db.session.commit()
 
     return generate_success_response('Hard Session deleted', messages=[msg_operation_complete()])
+
+
+@admin_blueprint.route('/new/device_key', methods=['POST'])
+@feature_required(admin_blueprint, MANAGE_APP)
+def create_device_key(user_details):
+    """
+    Generate a new device key for a given user. The key is returned once — store it immediately.
+    """
+    from auth_utils import generate_secure_token
+
+    target_user_id = clean_string(request.form.get('user_id'))
+    name = clean_string(request.form.get('name'))
+
+    if not is_integer(target_user_id):
+        return generate_failure_response('user_id parameter is not an integer', 400, messages=[msg_invalid_parameter('user_id')])
+    target_user_id = int(target_user_id)
+
+    if is_blank(name):
+        return generate_failure_response('name parameter is required', 400, messages=[msg_missing_parameter('name')])
+
+    user = User.query.get(target_user_id)
+    if not user:
+        return generate_failure_response('User not found', 404, messages=[msg_action_failed_missing()])
+
+    key = generate_secure_token(64)
+    device_key = UserDeviceKey(user_id=target_user_id, name=name, key=key)
+
+    try:
+        db.session.add(device_key)
+        db.session.commit()
+        return generate_success_response('Device key created', {'key': key, 'id': device_key.id}, [msg_operation_complete()])
+    except Exception as ex:
+        logging.exception(ex)
+        db.session.rollback()
+        return generate_failure_response('Failed to create device key', 500, messages=[msg_server_error()])
+
+
+@admin_blueprint.route('/list/device_keys', methods=['POST'])
+@feature_required_silent(admin_blueprint, MANAGE_APP)
+def list_device_keys():
+    """
+    List all device keys across all users.
+    """
+    keys = find_all_device_keys()
+    key_list = [
+        {'id': dk.id, 'uid': dk.user_id, 'name': dk.name,
+         'created': format_datatime(dk.created), 'last_used': format_datatime(dk.last_used)}
+        for dk in keys
+    ]
+    return generate_success_response('', {'device_keys': key_list})
+
+
+@admin_blueprint.route('/remove/device_key', methods=['POST'])
+@feature_required_silent(admin_blueprint, MANAGE_APP)
+def delete_device_key():
+    """
+    Delete a device key by id.
+    """
+    key_id = clean_string(request.form.get('key_id'))
+    if not is_integer(key_id):
+        return generate_failure_response('key_id parameter is not an integer', 400, messages=[msg_invalid_parameter('key_id')])
+    key_id = int(key_id)
+
+    device_key = UserDeviceKey.query.get(key_id)
+    if not device_key:
+        return generate_failure_response('Device key not found', 404, messages=[msg_action_failed_missing()])
+
+    db.session.delete(device_key)
+    db.session.commit()
+
+    return generate_success_response('Device key deleted', messages=[msg_operation_complete()])

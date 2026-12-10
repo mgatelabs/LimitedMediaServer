@@ -13,7 +13,7 @@ from app_properties import AppPropertyDefinition
 from app_queries import get_secret_key, get_server_port, get_server_host, get_auth_timeout, check_and_insert_property, \
     get_media_primary_folder,     get_media_alt_folder, get_media_temp_folder, clean_unknown_properties, get_volume_folder, \
     get_plugin_value, get_media_encoder_host, get_media_encoder_port, \
-    get_limited_scraper_host, get_limited_scraper_port
+    get_limited_scraper_host, get_limited_scraper_port, get_windows_curl116_enabled
 from app_routes import admin_blueprint
 from app_utils import value_is_folder, value_is_integer, value_is_between_int_x_y, value_is_ipaddress, get_random_hash, \
     value_is_hostname
@@ -24,7 +24,8 @@ from constants import PROPERTY_SERVER_PORT_KEY, PROPERTY_SERVER_SECRET_KEY, PROP
     CONFIG_USE_HTTPS, PROPERTY_DEFINITIONS, PROPERTY_SERVER_VOLUME_READY, \
     PROPERTY_SERVER_VOLUME_FOLDER, APP_KEY_SLC, APP_KEY_AUTHENTICATE, APP_KEY_PLUGINS, APP_KEY_PROCESSORS, \
     PROPERTY_SERVER_VOLUME_FORMAT, PROPERTY_SERVER_MEDIA_ENCODER_HOST, PROPERTY_SERVER_MEDIA_ENCODER_PORT, \
-    PROPERTY_LIMITED_SCRAPER_HOST, PROPERTY_LIMITED_SCRAPER_PORT
+    PROPERTY_LIMITED_SCRAPER_HOST, PROPERTY_LIMITED_SCRAPER_PORT, PROPERTY_WINDOWS_CURL116_ENABLED
+from curl_utils import configure_windows_curl116
 from db import init_db, db
 from file_utils import create_timestamped_folder
 from health_routes import health_blueprint
@@ -157,6 +158,9 @@ if __name__ == '__main__':
         AppPropertyDefinition(PROPERTY_SERVER_HOST_KEY, '0.0.0.0',
                               'Default host binding address. Restart server if changed.',
                               [value_is_ipaddress]),
+        AppPropertyDefinition(PROPERTY_WINDOWS_CURL116_ENABLED, '0',
+                              'Allow Chrome 116 curl on Windows (0 = disabled, 1 = enabled). Restart server if changed.',
+                              [value_is_integer, value_is_between_int_x_y(0, 1)]),
         AppPropertyDefinition(PROPERTY_SERVER_AUTH_TIMEOUT_KEY, '600',
                               '600 minute timeout, before login expires. Restart server if changed.',
                               [value_is_integer, value_is_between_int_x_y(5, 43200)]),
@@ -304,6 +308,7 @@ if __name__ == '__main__':
             if property_item.id.startswith('PLUGIN.'):
                 app.config[property_item.id] = get_plugin_value(property_item.id)
 
+        configure_windows_curl116(get_windows_curl116_enabled())
         init_processors(app)
 
     # See if media is ready

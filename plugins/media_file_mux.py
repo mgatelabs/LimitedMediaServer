@@ -9,12 +9,11 @@ from flask_sqlalchemy.session import Session
 
 from db import MediaFile
 from feature_flags import MANAGE_MEDIA
-from ffmpeg_utils import generate_video_thumbnail, probe_media
+from ffmpeg_utils import probe_media
 from file_utils import temporary_folder
-from image_utils import resize_image
 from media_queries import insert_file
 from media_utils import get_data_for_mediafile, get_file_by_user, \
-    clean_files_for_mediafile, get_preview_for_mediafile
+    clean_files_for_mediafile
 from plugin_system import ActionMediaFilesPlugin
 from plugin_methods import plugin_string_arg, plugin_select_arg, plugin_select_values
 from text_utils import is_not_blank, is_blank, clean_string
@@ -44,10 +43,10 @@ class MuxFilesPlugin(ActionMediaFilesPlugin):
         'registered in the video source\'s folder as video/mp4, named exactly the same as the '
         'video source\'s filename by default (the Postfix is blank by default), or with the '
         'Postfix added before the .mp4 extension when one is provided, moved to the '
-        'Primary or Archive disk, and a preview thumbnail is generated. After the mux succeeds '
-        'both source files are always deleted (physical file + DB row); there is no keep/purge '
-        'choice. If the sources live in different folders the result is registered in the folder '
-        'of the first selected file. Requires ffmpeg and ffprobe.')
+        'Primary or Archive disk. No preview thumbnail is generated for the result. After the '
+        'mux succeeds both source files are always deleted (physical file + DB row); there is '
+        'no keep/purge choice. If the sources live in different folders the result is registered '
+        'in the folder of the first selected file. Requires ffmpeg and ffprobe.')
 
     def __init__(self):
         super().__init__()
@@ -330,20 +329,5 @@ class MuxJob(TaskWrapper):
                 self._purge_source(entry['file'], db_session)
 
             db_session.commit()
-
-            self.trace('Finding Preview')
-            preview_path = get_preview_for_mediafile(new_file, self.primary_folder)
-
-            try:
-                generate_video_thumbnail(dest_path, 'mp4', preview_path, 40)
-                if os.path.exists(preview_path):
-                    resize_image(preview_path, preview_path, 256, 'WEBP')
-                    new_file.preview = True
-                    db_session.commit()
-                else:
-                    self.warn("Could not find preview")
-            except Exception as e:
-                logging.exception(e)
-                self.set_failure()
 
             self.set_worked()

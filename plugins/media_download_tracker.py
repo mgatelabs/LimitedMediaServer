@@ -28,10 +28,10 @@ class DownloadTrackerPlugin(ActionMediaFolderPlugin):
     AI_LONG_DESCRIPTION = (
         'Takes the base64-encoded JSON payload produced by the Media Tracker browser extension '
         'and turns it into a set of download jobs targeting the currently-focused media folder. '
-        'Each group in the payload becomes one or more downloads: HLS streams (m3u8_vtt and '
-        'audio-only m3u8_audio) are downloaded as MP4 via the chosen M3u8 method (Advanced/Ex '
-        'or Simple/ffmpeg), with companion .vtt subtitles for m3u8_vtt groups, while '
-        'mp3/mp4/vtt/file groups are saved as direct files. '
+        'Each group in the payload becomes one or more downloads: HLS streams (m3u8_vtt, '
+        'audio-only m3u8_audio, and video-only m3u8) are downloaded as MP4 via the chosen M3u8 '
+        'method (Advanced/Ex or Simple/ffmpeg), with companion .vtt subtitles for m3u8_vtt '
+        'groups, while mp3/mp4/vtt/file groups are saved as direct files. '
         'The job also writes an import report noting any groups whose URLs or folders were '
         'invalid. Required arguments: Tracker Payload (the pasted base64 JSON). Location, M3u8 '
         'Method (default Advanced/Ex), and HTTP2 (default No) are optional. Runs against the '
@@ -195,9 +195,9 @@ def _build_tracker_jobs(groups, dest, default_folder_id, m3u8_meth,
                 m3u8_jobs.append(report)
                 continue
 
-            if group_type in ('m3u8_vtt', 'm3u8_audio'):
+            if group_type in ('m3u8_vtt', 'm3u8_audio', 'm3u8'):
                 stream_items = [it for it in items if it.get('t') == 'STREAM']
-                # Audio-only HLS groups (m3u8_audio) carry no subtitle items
+                # Only m3u8_vtt groups carry subtitle items
                 subtitle_items = [it for it in items if it.get('t') == 'SUBTITLE'] if group_type == 'm3u8_vtt' else []
 
                 stream_urls = []
@@ -352,7 +352,8 @@ def _build_tracker_jobs(groups, dest, default_folder_id, m3u8_meth,
         except Exception:
             logging.exception('tracker: unexpected error processing group %r', group)
 
-    return entry_jobs + vtt_jobs + file_jobs + m3u8_jobs
+    all_jobs = entry_jobs + vtt_jobs + file_jobs + m3u8_jobs
+    return all_jobs[0] if len(all_jobs) == 1 else all_jobs
 
 
 class DownloadTrackerMediaPlugin(ActionMediaPlugin):
@@ -366,8 +367,8 @@ class DownloadTrackerMediaPlugin(ActionMediaPlugin):
         'The global, not-folder-scoped version of the Media Tracker import. It accepts the same '
         'base64-encoded JSON payload exported by the Media Tracker browser extension and queues '
         'the same kinds of downloads (HLS streams as MP4, including audio-only m3u8_audio '
-        'groups, plus .vtt subtitles for m3u8_vtt groups, direct files for mp3/mp4/vtt/file '
-        'groups, plus an import report for '
+        'groups, video-only m3u8 groups, plus .vtt subtitles for m3u8_vtt groups, direct files '
+        'for mp3/mp4/vtt/file groups, plus an import report for '
         'invalid entries). Unlike the folder-bound variant it is reachable from the main media '
         'menu and requires a Default Folder that is used whenever a payload group does not '
         'specify (or does not have access to) its own folder. Per-group folder access is checked '

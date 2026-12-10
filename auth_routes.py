@@ -9,7 +9,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from auth_utils import shall_authenticate_user, feature_required, get_uid, generate_secure_token
 from common_utils import generate_success_response, generate_failure_response
 from constants import PROPERTY_SERVER_SECRET_KEY, PROPERTY_SERVER_AUTH_TIMEOUT_KEY, CONFIG_USE_HTTPS
-from db import User, UserHardSession, db
+from db import User, UserHardSession, UserDeviceKey, db
 from feature_flags import HARD_SESSIONS
 from messages import msg_auth_login_failure, msg_missing_parameter, msg_mismatched_parameters, msg_server_error, \
     msg_operation_complete
@@ -195,3 +195,23 @@ def renew_request(user_details):
     )
 
     return response
+
+
+@auth_blueprint.route('/device-key-login', methods=['POST'])
+def device_key_login():
+    """
+    Exchange a device key for a short-lived JWT session.
+    """
+    key = clean_string(request.form.get('key'))
+
+    if is_blank(key):
+        return generate_failure_response('key is required', 400, {}, [msg_missing_parameter('key')])
+
+    device_key = UserDeviceKey.query.filter_by(key=key).first()
+    if not device_key:
+        return generate_failure_response('Invalid credentials', 401, {}, [msg_auth_login_failure()])
+
+    device_key.last_used = datetime.now(timezone.utc)
+    db.session.commit()
+
+    return generate_auth_result(device_key.user)

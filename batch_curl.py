@@ -1,9 +1,10 @@
 import json
 import os
-import platform
 import subprocess
 import time
 from typing import List, Dict, Any
+
+from curl_utils import curl116_command
 
 
 def _run_curl_command(command: list) -> Dict[str, Any]:
@@ -42,17 +43,19 @@ def download_image_batch(
     sequential_delay: float = 1.0,
 ) -> Dict[str, Any]:
 
-    if platform.system() != 'Linux':
-        print("This function can only run on a Linux-based device.")
-        return {"success": False, "return_code": 1, "results": [], "stdout": "", "stderr": ""}
+    curl = curl116_command()
+    if not curl:
+        return {"success": False, "return_code": 1, "results": [], "stdout": "",
+                "stderr": "Chrome 116 curl is disabled or unavailable."}
 
     os.makedirs(destination_folder, exist_ok=True)
 
     def base_command():
-        cmd = ["curl_chrome116", "--parallel", "--parallel-max", str(parallel_max)]
+        cmd = list(curl)
         if use_http2:
-            cmd.insert(1, "--http2")
+            cmd.append("--http2")
         cmd += [
+            "--parallel", "--parallel-max", str(parallel_max),
             "--silent",
             "--show-error",
             "--fail-with-body",

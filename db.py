@@ -66,6 +66,7 @@ class User(db.Model):
     # Relationship to UserLimit with cascade delete
     limits = relationship('UserLimit', back_populates='user', cascade='all, delete-orphan')
     hard_sessions = relationship('UserHardSession', back_populates='user', cascade='all, delete-orphan')
+    device_keys = relationship('UserDeviceKey', back_populates='user', cascade='all, delete-orphan')
 
     # Foreign key to UserGroup
     user_group_id = db.Column(db.Integer, ForeignKey('user_groups.id'), nullable=True)  # Optional UserGroup
@@ -97,6 +98,26 @@ class UserHardSession(db.Model):
 
     # Relationship back to User
     user = relationship('User', back_populates='hard_sessions')
+
+
+class UserDeviceKey(db.Model):
+    __tablename__ = 'user_device_keys'
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    user_id = db.Column(db.Integer, ForeignKey('users.id'), nullable=False)
+
+    # Human-readable label set by the admin at creation time
+    name = db.Column(db.String(100), nullable=False)
+
+    # The secret bearer key — shown once on creation, stored as-is (long random token)
+    key = db.Column(db.String(128), nullable=False, unique=True)
+
+    created = db.Column(db.DateTime(timezone=True), nullable=False, server_default=db.func.now())
+    last_used = db.Column(db.DateTime(timezone=True), nullable=True)
+
+    # Relationship back to User
+    user = relationship('User', back_populates='device_keys')
 
 
 # UserLimit model

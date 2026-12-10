@@ -2,14 +2,13 @@ import argparse
 import logging
 import mimetypes
 import os.path
-import platform
 import shutil
 from datetime import date as date_type, datetime
 
 import requests
 from flask_sqlalchemy.session import Session
 
-from curl_utils import custom_curl_get, is_cloudflare_block
+from curl_utils import curl116_available, custom_curl_get, is_cloudflare_block
 from feature_flags import MANAGE_MEDIA
 from file_utils import is_valid_url, temporary_folder
 from html_utils import get_headers, get_base_url
@@ -81,7 +80,7 @@ class DownloadFilePlugin(ActionMediaFolderPlugin):
             plugin_url_arg('Origin', 'origin', 'The origin for the Url.', '', 'no', "Origin")
         )
 
-        if platform.system() != 'Linux':
+        if not curl116_available():
             download_options = plugin_select_values('Default Downloader', 'system')
         else:
             download_options = plugin_select_values('Default Downloader', 'system', 'Google Curl Downloader', 'gcurl')

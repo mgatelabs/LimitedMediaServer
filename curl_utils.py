@@ -1,6 +1,7 @@
 import os.path
 import platform
 import shlex
+import shutil
 import subprocess
 import tempfile
 import urllib
@@ -9,6 +10,32 @@ from typing import Optional
 
 from thread_utils import TaskWrapper, NoOpTaskWrapper
 from utility import random_sleep
+
+
+_windows_curl116_enabled = False
+
+
+def configure_windows_curl116(enabled: bool):
+    global _windows_curl116_enabled
+    _windows_curl116_enabled = enabled
+
+
+def curl116_command() -> list[str]:
+    system = platform.system()
+    if system != 'Linux' and not (system == 'Windows' and _windows_curl116_enabled):
+        return []
+    executable = shutil.which('curl-impersonate.exe' if system == 'Windows' else 'curl-impersonate')
+    if executable:
+        return [executable, '--compressed', '--impersonate', 'chrome116']
+    if system == 'Linux':
+        wrapper = shutil.which('curl_chrome116')
+        if wrapper:
+            return [wrapper]
+    return []
+
+
+def curl116_available() -> bool:
+    return bool(curl116_command())
 
 
 @dataclass
@@ -52,11 +79,11 @@ def custom_curl_get(url, headers=None, download_file=None, task_wrapper: TaskWra
     :param task_wrapper:
     :return:
     """
-    if platform.system() != 'Linux':
-        print("This function can only run on a Linux-based device.")
+    command = curl116_command()
+    if not command:
+        task_wrapper.error("Chrome 116 curl is disabled or unavailable.")
         return False
-
-    command = ['curl_chrome116', url, '-L', '--max-redirs', '5', '--connect-timeout', '10']
+    command += [url, '-L', '--max-redirs', '5', '--connect-timeout', '10']
     if headers:
         for key, value in headers.items():
             command.extend(['-H', f'{key}: {value}'])
@@ -113,11 +140,12 @@ def adv_curl_get(url, headers=None, download_file=None, task_wrapper: TaskWrappe
     :param header_file:
     :return:
     """
-    if platform.system() != 'Linux':
-        return CurlResult(False, None, -1, '', 'Non-Linux platform')
+    command = curl116_command()
+    if not command:
+        return CurlResult(False, None, -1, '', 'Chrome 116 curl is disabled or unavailable.')
 
-    command = [
-        'curl_chrome116', url,
+    command += [
+        url,
         '-L', '--max-redirs', '5',
         '--connect-timeout', '10',
         '-sS',
@@ -192,11 +220,12 @@ def custom_curl_get_raw(url, headers=None, download_file=None, task_wrapper: Tas
     :param task_wrapper:
     :return:
     """
-    if platform.system() != 'Linux':
-        print("This function can only run on a Linux-based device.")
+    command = curl116_command()
+    if not command:
+        task_wrapper.error("Chrome 116 curl is disabled or unavailable.")
         return False
 
-    command = ['curl_chrome116', '-i', url, '-L', '--max-redirs', '5', '--connect-timeout', '10']
+    command += ['-i', url, '-L', '--max-redirs', '5', '--connect-timeout', '10']
     if headers:
         for key, value in headers.items():
             command.extend(['-H', f'{key}: {value}'])
@@ -255,11 +284,12 @@ def custom_curl_headers(url, headers=None, download_file=None, task_wrapper: Tas
     :param task_wrapper:
     :return:
     """
-    if platform.system() != 'Linux':
-        print("This function can only run on a Linux-based device.")
+    command = curl116_command()
+    if not command:
+        task_wrapper.error("Chrome 116 curl is disabled or unavailable.")
         return False
 
-    command = ['curl_chrome116', url, '-I', '-L', '--max-redirs', '5', '--connect-timeout', '10']
+    command += [url, '-I', '-L', '--max-redirs', '5', '--connect-timeout', '10']
     if headers:
         for key, value in headers.items():
             command.extend(['-H', f'{key}: {value}'])
@@ -305,11 +335,13 @@ def custom_curl_post(url, data: Optional[dict[str, str]], headers=None, download
     :param task_logger:
     :return:
     """
-    if platform.system() != 'Linux':
-        print("This function can only run on a Linux-based device.")
+    command = curl116_command()
+    if not command:
+        if task_logger is not None:
+            task_logger.error("Chrome 116 curl is disabled or unavailable.")
         return False
 
-    command = ['curl_chrome116', url, '-L', '--max-redirs', '5', '--connect-timeout', '10']
+    command += [url, '-L', '--max-redirs', '5', '--connect-timeout', '10']
     if headers:
         for key, value in headers.items():
             command.extend(['-H', f'{key}: {value}'])

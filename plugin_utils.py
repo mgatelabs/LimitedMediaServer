@@ -1,6 +1,8 @@
 import importlib
 import pkgutil
 
+from controller_utils import ActionControllerPlugin, ActionMediaControllerPlugin, ActionMediaFolderControllerPlugin, \
+    ActionVolumeControllerPlugin, ActionBookControllerPlugin
 from plugin_system import ActionSeriesPlugin, ActionBookSpecificPlugin, ActionPlugin, ActionMediaFolderPlugin, \
     ActionMediaFilePlugin, ActionMediaPlugin, ActionBookGeneralPlugin, ActionMediaFilesPlugin
 
@@ -26,7 +28,7 @@ def get_plugins(plugin_dir):
                 if (
                     isinstance(obj, type) and
                     issubclass(obj, ActionPlugin) and
-                    obj not in {ActionSeriesPlugin, ActionBookGeneralPlugin, ActionBookSpecificPlugin, ActionMediaFolderPlugin, ActionMediaFilePlugin, ActionMediaFilesPlugin, ActionMediaPlugin, ActionPlugin}
+                    obj not in {ActionSeriesPlugin, ActionBookGeneralPlugin, ActionBookSpecificPlugin, ActionMediaFolderPlugin, ActionMediaFilePlugin, ActionMediaFilesPlugin, ActionMediaPlugin, ActionPlugin, ActionControllerPlugin, ActionMediaControllerPlugin, ActionMediaFolderControllerPlugin, ActionVolumeControllerPlugin, ActionBookControllerPlugin}
                 ):
                     plugin_instance = obj()
                     all_plugins.append(plugin_instance)

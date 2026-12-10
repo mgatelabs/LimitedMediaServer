@@ -2,7 +2,6 @@ import argparse
 import base64
 import json
 import os.path
-import platform
 import shlex
 import shutil
 import subprocess
@@ -12,7 +11,7 @@ from time import sleep
 from flask_sqlalchemy.session import Session
 
 from batch_curl import download_image_batch
-from curl_utils import custom_curl_get, read_temp_file, read_header_file, is_cloudflare_block
+from curl_utils import curl116_available, custom_curl_get, read_temp_file, read_header_file, is_cloudflare_block
 from feature_flags import MANAGE_MEDIA
 from file_utils import is_valid_url, temporary_folder
 from html_utils import get_headers
@@ -179,7 +178,7 @@ class DownloadM3u8PluginEx(ActionMediaFolderPlugin):
         return MANAGE_MEDIA
 
     def is_ready(self):
-        return super().is_ready() and platform.system() == 'Linux'
+        return super().is_ready() and curl116_available()
 
     def create_task(self, db_session: Session, args):
         filename = args['filename']
@@ -317,7 +316,7 @@ class DownloadM3u8SubtitlePluginEx(ActionMediaFolderPlugin):
         return MANAGE_MEDIA
 
     def is_ready(self):
-        return super().is_ready() and platform.system() == 'Linux'
+        return super().is_ready() and curl116_available()
 
     def create_task(self, db_session: Session, args):
         filename = args['filename']

@@ -1,5 +1,4 @@
 import os
-import platform
 import re
 import shutil
 import tempfile
@@ -13,6 +12,7 @@ from flask_sqlalchemy.session import Session
 
 from app_queries import get_limited_scraper_host, get_limited_scraper_port
 from batch_curl import download_image_batch
+from curl_utils import curl116_available
 from constants import BOOK_KEY_PURPOSE_ALT_VALUE
 from db import Book
 from file_utils import delete_empty_folders, is_text_file, read_text_file
@@ -74,7 +74,7 @@ def _process_file_download(headers_required: bool, task_wrapper: TaskWrapper, im
 
 def _process_download_http2(processor, book, chapter, image_list, destination_folder,
                              headers, task_wrapper: TaskWrapper, storage_format: str) -> dict:
-    if platform.system() != 'Linux':
+    if not curl116_available():
         return {'success': False, 'bust': False, 'modified': False, 'downloaded': 0, 'fallback': True}
 
     _MAX_SET = 5
