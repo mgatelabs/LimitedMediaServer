@@ -22,7 +22,7 @@ from media_utils import get_data_for_mediafile
 from plugin_methods import plugin_filename_arg, plugin_url_arg, plugin_select_arg, plugin_select_values
 from plugin_system import ActionMediaFolderPlugin
 from plugins.media_download_file import DownloadFileJob
-from strip_png_prefix import strip_png_prefix_from_directory
+from strip_png_prefix import strip_png_prefix, strip_png_prefix_from_directory
 from text_utils import is_blank
 from thread_utils import TaskWrapper
 from utility import random_sleep
@@ -341,6 +341,14 @@ class DownloadM3u8SubtitlePluginEx(ActionMediaFolderPlugin):
         return jobs
 
 
+def _has_mpeg_ts_sync(filepath: str) -> bool:
+    packet_size = 188
+    with open(filepath, 'rb') as segment:
+        header = segment.read(3 * packet_size)
+
+    return len(header) == 3 * packet_size and header[::packet_size] == b'\x47' * 3
+
+
 def _validate_downloaded_segments(entries, temp_folder: str, encrypted: bool,
                                    task_wrapper: TaskWrapper, total_segments: int,
                                    confirmed_count_ref: list, rejected_count_ref: list) -> None:
@@ -382,6 +390,12 @@ def _validate_downloaded_segments(entries, temp_folder: str, encrypted: bool,
 
             if determined_ext == 'png_pipe':
                 determined_ext = 'ts'
+            elif determined_ext == 'aac':
+                # Check the payload after any PNG prefix is removed. FFprobe
+                # can mistake a short MPEG-TS segment for raw AAC.
+                strip_png_prefix(seg_file)
+                if _has_mpeg_ts_sync(seg_file):
+                    determined_ext = 'ts'
 
         # Rename to the name the rewritten playlist will reference
         # (entry.effective_name), for encrypted segments too.

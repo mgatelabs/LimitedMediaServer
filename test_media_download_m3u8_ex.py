@@ -103,6 +103,23 @@ class TestValidateDownloadedSegments(TestCase):
             self.assertEqual('ts', entries[0].determined_extension)
             self.assertTrue(entries[0].valid)
 
+    def test_aac_probe_result_checks_short_transport_stream_packets(self):
+        ts_payload = (b'\x47\x40\x00\x10' + b'\xff' * 184) * 4
+        png_prefix = b'\x89PNG\r\n\x1a\nIEND\xaeB`\x82'
+        for payload, expected_name in (
+            (ts_payload, 'seg_0.ts'),
+            (png_prefix + ts_payload, 'seg_0.ts'),
+            (b'\xff\xf1' + b'\x00' * 750, 'seg_0.aac'),
+        ):
+            with self.subTest(expected_name=expected_name, size=len(payload)), tempfile.TemporaryDirectory() as folder:
+                entries = self._make_entries(1, folder)
+                with open(os.path.join(folder, entries[0].local_name), 'wb') as segment:
+                    segment.write(payload)
+
+                self.assertEqual((1, 0), _run_validate(folder, entries, encrypted=False, probe_result='aac'))
+                self.assertEqual(expected_name, entries[0].effective_name)
+                self.assertTrue(os.path.isfile(os.path.join(folder, expected_name)))
+
     def test_small_text_files_are_rejected(self):
         with tempfile.TemporaryDirectory() as folder:
             with open(os.path.join(folder, 'seg_0.mp4'), 'w', encoding='utf-8') as f:
