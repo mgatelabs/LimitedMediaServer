@@ -377,6 +377,10 @@ def list_media_for_date(user_details: dict) -> tuple:
                  "fast_tags": tag_scanner.positions(int(parent_folder.folder_tag_mask) if parent_folder.folder_tag_mask else 0),
                  "rating": parent_folder.rating})
 
+    # Group files by folder (folders A-Z). The sort is stable, so files keep
+    # their current order within each folder group.
+    file_data.sort(key=lambda item: (item["folder_name"] or '').lower())
+
     start_idx = offset
     end_idx = min(start_idx + limit, total_items)
     if start_idx >= total_items:
@@ -384,8 +388,33 @@ def list_media_for_date(user_details: dict) -> tuple:
     else:
         file_data = file_data[start_idx:end_idx]
 
+    # Folders are separate from files: collect the unique folders that contain
+    # files on the current page only (so they can be rendered on top of each
+    # page), sorted A-Z. Paging total stays the file count.
+    folder_data = []
+    seen_folder_ids = set()
+    for file_item in file_data:
+        folder_id = file_item["folder_id"]
+        if folder_id in seen_folder_ids:
+            continue
+        seen_folder_ids.add(folder_id)
+        parent_folder = cache.get(folder_id)
+        if parent_folder is None:
+            continue
+        folder_data.append(
+            {"id": parent_folder.id,
+             "name": parent_folder.name,
+             "rating": parent_folder.rating,
+             "preview": parent_folder.preview,
+             "active": parent_folder.active,
+             "info_url": clean_string(parent_folder.info_url),
+             "created": convert_datetime_to_yyyymmdd(parent_folder.created),
+             "updated": convert_date_to_yyyymmdd(parent_folder.last_date),
+             "fast_tags": tag_scanner.positions(int(parent_folder.folder_tag_mask) if parent_folder.folder_tag_mask else 0)})
+    folder_data.sort(key=lambda item: (item["name"] or '').lower())
+
     return generate_success_response('', {"info": {}, "paging": {"total": total_items, "offset": offset},
-                                           "folders": [], "files": file_data})
+                                           "folders": folder_data, "files": file_data})
 
 
 # Folder Management

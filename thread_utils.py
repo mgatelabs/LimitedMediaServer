@@ -259,6 +259,11 @@ class TaskManager:
             removed = before - len(self.known_workers)
         return removed
 
+    def get_active_tasks(self):
+        """Snapshot queued and running jobs together without copying task history."""
+        with self.lock:
+            return list(self.task_lookup.values()), list(self.running_tasks.values())
+
     def get_all_tasks(self) -> list['TaskWrapper']:
         with self.lock:
             all_tasks = (
